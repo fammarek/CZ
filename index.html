@@ -109,7 +109,7 @@ const ALL=wordsOf(STOPS);
 const lekN=n=>LEKTIONEN.find(l=>l.n===n);
 const lek=()=>LEKTIONEN.find(l=>l.n===S.lesson)||LEKTIONEN[0];
 
-const VERSION='2.4';
+const VERSION='2.5';
 /* ---------- Speicher ---------- */
 const KEY='cesky-cestou-v1';
 let S={best:{},box:{},sound:false,lesson:1,pause:4,src:'all',reach:0,tick:0,last:'',kind:'A',max:20,day:{d:0,n:0,c:0,ok:0},name:'',born:0,saved:0,ses:null,ts:0};
@@ -192,13 +192,13 @@ cards(){
   const steps=[1,2,3,4,5,6,7,8].map(i=>seen.filter(c=>S.box[c.id].s===i).length),top=Math.max(1,...steps),n=f=>p.filter(c=>SRS.flag(S.box[c.id])===f).length;
   show(`<div class="in"><h2>Karteikarten</h2><p class="soft">Deine Sammlung hat ${p.length} Karten bis Linka ${S.reach}: ${lekN(S.reach).de}. Übst du auf einer höheren Linie, wächst sie mit.</p>
   <button class="go" data-act="deck">${due?`Lernen, ${due} fällig`:'Lernen'}</button>
-  <p class="soft today">Heute: ${st.c} Karten, davon ${st.ok} gewusst und ${st.n} neu</p>
+  <p class="soft today">Heute: ${st.c} Karten, davon ${st.ok} gewusst und ${st.n} neu. ${p.length-seen.length} Karten hast du noch nie gesehen, pro Tag kommen ${S.max} neue dazu.</p>
   <h3>Die acht Stufen</h3><div class="steps">${steps.map((x,i)=>`<div><span>${x}</span><i style="height:${x?Math.max(6,x/top*90):2}px"></i><b>${i+1}</b><small>${['3 K.','8 K.','20 K.','1 T.','3 T.','7 T.','21 T.','60 T.'][i]}</small></div>`).join('')}</div>
   <p class="soft">Darunter steht, wann eine Karte wiederkommt: nach so vielen Karten (K.) oder Tagen (T.).</p>
   <div class="flags">${Object.keys(FLAG).map(f=>`<button data-act="list" data-v="${f}"><b>${n(f)}</b><span class="flag ${f}">${FLAG[f]}</span></button>`).join('')}<button data-act="list" data-v="alle"><b>${p.length}</b><span>Alle ansehen</span></button></div>
   <label>Was möchtest du üben?<select id="kind">${opt(KIND,S.kind)}</select></label>
   <div class="two"><label>Sammlung bis<select id="reach">${opt(Object.fromEntries(LEKTIONEN.map(l=>[l.n,'Linka '+l.n])),S.reach)}</select></label><label>Neue pro Tag<select id="max">${opt({10:'10',20:'20',40:'40'},S.max)}</select></label></div>
-  <details><summary>So arbeitet die Wiederholung</summary><p>Gewusst: eine Stufe hoch, die Karte kommt seltener. Sie verschwindet nie ganz. Kennst du ein Wort schon beim ersten Mal, startet es auf Stufe 3.</p><p>Nicht gewusst: drei Stufen zurück und nach wenigen Karten noch einmal.</p><p>Zwei Fehler bei den letzten sechs Antworten: Die Karte gilt als schwierig und kommt doppelt so oft, bis sie wieder sitzt.</p><p>Neue Karten kommen nur dazu, solange weniger als zehn frische in Arbeit sind.</p></details></div>`)},
+  <details><summary>So arbeitet die Wiederholung</summary><p>Gewusst: eine Stufe hoch, die Karte kommt seltener. Sie verschwindet nie ganz. Kennst du ein Wort schon beim ersten Mal, startet es auf Stufe 3.</p><p>Nicht gewusst: drei Stufen zurück und nach wenigen Karten noch einmal.</p><p>Zwei Fehler bei den letzten sechs Antworten: Die Karte gilt als schwierig und kommt doppelt so oft, bis sie wieder sitzt.</p><p>Neue Karten kommen nur dazu, solange weniger als zehn frische in Arbeit sind. Ist die Tagesmenge erreicht und nichts mehr fällig, bist du für heute fertig. Du kannst dann neue Karten nachlegen oder geübte wiederholen.</p></details></div>`)},
 listen(){
   show(`<div class="in"><h2>Hörmodus</h2><p class="soft">Du hörst Deutsch, dann kommt eine Pause zum Nachdenken, dann zweimal Tschechisch. Lass den Bildschirm an, sonst stoppt das Vorlesen.</p><div id="voice">${voiceWarn()}</div>
   <div class="card" id="now" aria-live="off"><span>Bereit</span><small>Tippe auf Start</small></div>
@@ -296,9 +296,16 @@ const finish=()=>{
 const KIND={A:'Alles',W:'Wörter',S:'Ganze Sätze',V:'Verben',F:'Fälle'},FLAG={neu:'Neu',lernt:'Lernt',festigt:'Festigt',sitzt:'Sitzt',schwierig:'Schwierig'};
 const pool=()=>KARTEN.filter(c=>c.L<=S.reach&&(S.kind==='A'||c.kind===S.kind));
 const stat=()=>{if(S.day.d!==today())S.day={d:today(),n:0,c:0,ok:0};return S.day};
-let cur=null,L={f:'alle',k:'A',q:'',n:60};
+let cur=null,free=false,L={f:'alle',k:'A',q:'',n:60};
+const limit=()=>S.max+(stat().x||0),unseen=()=>pool().filter(c=>!S.box[c.id]).length;
+const ready=()=>{
+  const st=stat(),p=pool(),u=unseen(),k=Math.min(10,u),days=p.filter(c=>S.box[c.id]).map(c=>S.box[c.id].d-today()),d=days.length?Math.max(1,Math.min(...days)):0;
+  show(`<div class="in"><h2>Für heute geschafft!</h2><p>Heute: ${st.c} Karten, davon ${st.n} neu. ${d?`Die nächsten Karten sind ${d===1?'morgen':`in ${d} Tagen`} dran.`:''}</p>
+  <p class="soft">${u?`In deiner Auswahl warten noch ${u} neue Karten. Pro Tag kommen ${S.max} dazu, das kannst du unter Karten ändern.`:'Du hast alle Karten deiner Auswahl schon geübt. Auf der nächsten Linka kommen neue dazu.'}</p>
+  ${u?`<p><button class="go" data-act="plus">${k===1?'Noch eine neue Karte':`Noch ${k} neue Karten`}</button></p>`:''}${p.length>u?`<p><button data-act="free">Geübte Karten wiederholen</button></p>`:''}<button data-act="tab" data-v="cards">Fertig</button></div>`,false)};
 const deal=()=>{
-  const st=stat(),c=SRS.next(pool(),{box:S.box,tick:S.tick,last:S.last,reach:S.reach,fresh:st.n},today(),S.max);
+  const st=stat(),c=SRS.next(pool(),{box:S.box,tick:S.tick,last:S.last,reach:S.reach,fresh:st.n},today(),limit(),free);
+  if(!c)return ready();
   cur={c};if(c.kind==='V'){const r=beuge(c.v,c.z);cur.r=r[Math.random()*r.length|0]}
   card(false)};
 const flagTag=b=>{const f=SRS.flag(b);return`<span class="flag ${f}">${FLAG[f]}</span>`};
@@ -393,7 +400,7 @@ const clean=x=>{
   if(x?.app!=='cesky-cestou'||!x.stand||typeof x.stand.box!=='object'||typeof x.stand.best!=='object')return null;
   const s=x.stand,o=JSON.parse(START),num=(v,a,z,d)=>Number.isInteger(v)&&v>=a&&v<=z?v:d;
   for(const[k,v]of Object.entries(s.best||{}))if(Number.isFinite(v))o.best[k]=Math.max(0,Math.min(100,Math.round(v)));
-  for(const[k,b]of Object.entries(s.box||{}))if(b&&num(b.s,1,8,0))o.box[k]={s:b.s,d:num(b.d,0,1e6,0),t:num(b.t,0,1e9,0),r:b.r?1:0,h:/^[01]{1,6}$/.test(b.h)?b.h:'1'};
+  for(const[k,b]of Object.entries(s.box||{}))if(b&&num(b.s,1,8,0))o.box[k]={s:b.s,d:num(b.d,0,1e6,0),t:num(b.t,0,1e9,0),r:b.r?1:0,l:num(b.l,0,1e9,0),h:/^[01]{1,6}$/.test(b.h)?b.h:'1'};
   o.sound=s.sound===true;o.lesson=num(s.lesson,1,7,1);o.reach=num(s.reach,1,7,0);o.tick=num(s.tick,0,1e9,0);o.max=[10,20,40].includes(s.max)?s.max:20;o.pause=[2,4,7].includes(s.pause)?s.pause:4;
   o.kind=KIND[s.kind]?s.kind:'A';o.last=String(s.last||'');o.name=String(s.name||'').slice(0,30);o.born=num(s.born,1,1e6,today());o.saved=num(s.saved,0,1e6,0);
   if(s.day)for(const k in o.day)o.day[k]=num(s.day[k],0,1e6,0);
@@ -431,8 +438,8 @@ key(v){const t=$('#typed');if(ses.locked)return;const a=t.selectionStart,z=t.sel
 check(){if(ses.locked)return;const e=ses.e;
   if(e.t==='order'){const t=norm(ses.built.map(i=>ses.chips[i]).join(' ')),same=t===norm(e.a),ok=same||(STELLUNG[e.a]||[]).some(x=>norm(x)===t);return judge(ok,same?'':ok?'So geht es auch. Am üblichsten ist:':'Üblich ist diese Stellung:')}
   const t=$('#typed').value;if(!t.trim())return $('#typed').focus();$('#typed').readOnly=true;const[ok,hint]=rate(t,e);judge(ok,hint)},
-on(){ses.i++;ask()},resume(){ses=openSes();if(ses)ask()},backup,pick:()=>$('#file').click(),
-setname(){const v=$('#name').value.trim();if(!v)return $('#name').focus();S.name=v;save();askFest();tab='line';views.line()},deck:deal,flip:()=>card(true),list:openList,more(){L.n+=100;listing()},gverb,gcase,gsent,gdrill,
+plus(){stat().x=(S.day.x||0)+10;save();deal()},free(){free=true;deal()},on(){ses.i++;ask()},resume(){ses=openSes();if(ses)ask()},backup,pick:()=>$('#file').click(),
+setname(){const v=$('#name').value.trim();if(!v)return $('#name').focus();S.name=v;save();askFest();tab='line';views.line()},deck(){free=false;deal()},flip:()=>card(true),list:openList,more(){L.n+=100;listing()},gverb,gcase,gsent,gdrill,
 grade:v=>grade(+v),
 play(){hear.on?halt():play()},prev:()=>step(-1),next:()=>step(1)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act](b.dataset.v,b)});
