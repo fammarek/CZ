@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <title>Česky cestou</title>
-<meta name="claude:search" content="Tschechisch-Lern-App fürs Handy für deutschsprachige Anfänger. Sieben Lektionen als Straßenbahnlinien mit Haltestellen: Kennenlernen, Stadt, Restaurant, Familie, Zeit, Vergangenheit, Reisen und Wetter, je mit Test. Mit Übungen, zentraler Karteikartensammlung in acht Wiederholstufen, Grammatik zu Verben, sieben Fällen und Satzbau. Vokabeltrainer, Sprachkurs, rote Prager Tram.">
+<meta name="claude:search" content="Tschechisch-Lern-App fürs Handy für deutschsprachige Anfänger. Sieben Lektionen als Buslinien mit Haltestellen: Kennenlernen, Stadt, Restaurant, Familie, Zeit, Vergangenheit, Reisen und Wetter, je mit Test. Mit Übungen, zentraler Karteikartensammlung in acht Wiederholstufen, Grammatik zu Verben, sieben Fällen und Satzbau. Vokabeltrainer, Sprachkurs, tschechische Bushaltestelle.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#b5121b">
+<meta name="theme-color" content="#004b8d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#171314);--ink:light-dark(#1d1718,#f6eeee);--soft:light-dark(#6a5d5f,#b9a9ab);
---red:light-dark(#b5121b,#c9202a);--redink:light-dark(#b5121b,#ff8a8a);--panel:light-dark(#f6eff0,#261f20);--line:light-dark(#dccfd1,#43383a);
+--bg:light-dark(#ffffff,#10151d);--ink:light-dark(#141b26,#edf2f9);--soft:light-dark(#54606f,#a7b4c5);
+--main:light-dark(#004b8d,#1f64bf);--mainink:light-dark(#004b8d,#8fc0ff);--panel:light-dark(#edf3fa,#1c2430);--line:light-dark(#cbd7e5,#36424f);
 --sun:#ffc935;--ok:light-dark(#13693f,#7fdcab);--okbg:light-dark(#dcf3e6,#12351f);--badbg:light-dark(#fde3e1,#451a1b);
---sky:light-dark(#ffd98a,#3a2230);--far:light-dark(#f0a860,#5a2f40);--near:light-dark(#c9663f,#7a3a42);--road:light-dark(#4b3a3d,#0e0b0c)}
+--sky:light-dark(#cfe5fa,#182a44);--far:light-dark(#a3c4e6,#28456b);--near:light-dark(#6f9ccb,#35588a);--road:light-dark(#3c4654,#0a0e14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -27,61 +27,64 @@ p{margin:0 0 14px}.soft{color:var(--soft)}small{font-size:14px}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;min-height:48px;border:0;border-radius:14px;background:var(--panel);padding:10px 16px;touch-action:manipulation}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.go{background:var(--red);color:#fff;font-weight:700;width:100%;font-size:18px;min-height:56px}
+.go{background:var(--main);color:#fff;font-weight:700;width:100%;font-size:18px;min-height:56px}
 .quiet .say,.quiet #voice,.quiet nav [data-v=listen]{display:none}
 .head button{flex:none;white-space:nowrap}
-.scene{display:block;width:100%;height:clamp(210px,36vh,320px);background:var(--sky)}
+.scene{display:block;width:100%;max-width:1060px;margin:auto;height:clamp(210px,36vh,320px);background:var(--sky)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
 .stops{list-style:none;margin:0;padding:0}
 .stops li{position:relative;padding-left:44px}
-.stops li::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:6px;background:var(--red)}
+.stops li::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:6px;background:var(--main)}
 .stops li:first-child::before{top:36px}.stops li:last-child::before{bottom:calc(100% - 36px)}
-.stops li::after{content:"";position:absolute;left:5px;top:24px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:6px solid var(--red)}
+.stops li::after{content:"";position:absolute;left:5px;top:24px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:6px solid var(--main)}
 .stops li.done::after{background:var(--sun)}
 .stops button{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;gap:10px;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:72px}
 .stops li:last-child button{border:0}
 .stops b{display:block;font-size:19px;line-height:1.2}.stops i{font-style:normal;color:var(--soft);font-size:15px}
-.pct{flex:none;font-weight:700;color:var(--redink)}
+.pct{flex:none;font-weight:700;color:var(--mainink)}
 nav{display:flex;border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav button{flex:1 1 auto;padding:10px 4px;background:none;border-radius:0;min-height:60px;font-weight:600;color:var(--soft);border-top:4px solid transparent}
-nav button[aria-current=page]{color:var(--redink);border-top-color:var(--red)}
+nav button[aria-current=page]{color:var(--mainink);border-top-color:var(--main)}
 .note{background:var(--panel);border-radius:16px;padding:16px;margin:14px 0 20px}.note p:last-child{margin:0}
 .conj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin:0 0 12px}
 .conj div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
-.less{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}.less button{padding:0;font-weight:800;font-size:18px}.less .done{box-shadow:inset 0 -5px var(--sun)}.less [aria-pressed=true]{background:var(--red);color:#fff}
+.less{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}.less button{padding:0;font-weight:800;font-size:18px}.less .done{box-shadow:inset 0 -5px var(--sun)}.less [aria-pressed=true]{background:var(--main);color:#fff}
+.sheet{border:2px solid var(--main);border-radius:12px;overflow:hidden}.sheet .stops{padding:0 12px}
+.sign{display:flex;align-items:center;gap:14px;background:var(--main);color:#fff;padding:12px 14px}.sign h2{margin:0;font-size:23px}.sign small{display:block}.num{flex:none;display:grid;place-items:center;min-width:52px;height:52px;border-radius:8px;background:#fff;color:#004b8d;font-size:32px;line-height:1;font-weight:800}
+.plate{border-radius:12px;margin-bottom:16px}
 #ver{position:fixed;top:2px;right:8px;z-index:2;font-size:12px;color:var(--soft);pointer-events:none}
 h3{font-size:20px;line-height:1.2;margin:26px 0 8px}.rowsl{list-style:none;margin:0 0 16px;padding:0}.rowsl button{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;gap:10px;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:10px 0}.rowsl b{display:block;font-size:18px;line-height:1.25}.rowsl i{font-style:normal;color:var(--soft);font-size:15px}
 table{border-collapse:collapse;width:100%;margin-bottom:14px}td,th{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}.kind{border:0;padding-top:12px;padding-bottom:0;font-size:14px}.scroll{overflow-x:auto}.scroll td,.scroll th{white-space:nowrap}
 mark{background:var(--sun);color:#2b2000;border-radius:4px;padding:0 3px}.gap{margin-top:26px}
-.meta{display:flex;justify-content:space-between;align-items:center}.dots{display:inline-flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots .on{background:var(--red)}
+.meta{display:flex;justify-content:space-between;align-items:center}.dots{display:inline-flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots .on{background:var(--main)}
 .flag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--panel);border:1px solid var(--line)}.flag.sitzt{background:var(--okbg)}.flag.schwierig{background:var(--badbg)}.flag.lernt{background:var(--sun);color:#2b2000}
 .end{flex:none;display:grid;justify-items:end;gap:6px}.end .dots{gap:2px}.end .dots i{width:6px;height:6px}
-.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;text-align:center;margin-bottom:10px}.steps i{display:block;background:var(--red);border-radius:4px 4px 0 0}.steps b,.steps small,.steps span{display:block;line-height:1.35}.steps small{font-size:13px;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;text-align:center;margin-bottom:10px}.steps i{display:block;background:var(--main);border-radius:4px 4px 0 0}.steps b,.steps small,.steps span{display:block;line-height:1.35}.steps small{font-size:13px;color:var(--soft)}
 .flags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 22px}.flags button{padding:10px 4px;font-size:15px}.flags b{display:block;font-size:22px;line-height:1.2}
 .today{margin-top:10px}.two small{display:block;font-weight:500}.field{display:block;width:100%;height:50px;margin-top:6px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px}summary{cursor:pointer;font-weight:650;padding:12px 0}
 .words{list-style:none;padding:0;margin:0 0 20px}
 .words li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
 .words div{flex:1}.words b{display:block;font-size:18px;line-height:1.3}
-.say{flex:none;width:48px;height:48px;padding:12px;border-radius:50%;background:var(--red);color:#fff}
+.say{flex:none;width:48px;height:48px;padding:12px;border-radius:50%;background:var(--main);color:#fff}
 .say svg{display:block;width:24px;height:24px}
 .bar{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.bar div{flex:1;height:10px;border-radius:9px;background:var(--panel);overflow:hidden}.bar div span{display:block;height:100%;background:var(--red)}
+.bar div{flex:1;height:10px;border-radius:9px;background:var(--panel);overflow:hidden}.bar div span{display:block;height:100%;background:var(--main)}
 .q{font-size:26px;line-height:1.25;font-weight:750;margin:4px 0 8px;overflow-wrap:break-word}
 .opts{display:grid;gap:10px;margin-top:22px}
 .opts button{text-align:left;font-size:18px;min-height:56px;border:2px solid var(--line);background:var(--bg)}
-.opts .right{background:var(--okbg);border-color:var(--ok)}.opts .wrong{background:var(--badbg);border-color:var(--redink)}
+.opts .right{background:var(--okbg);border-color:var(--ok)}.opts .wrong{background:var(--badbg);border-color:light-dark(#b5121b,#ff8a8a)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;margin-top:18px}
 .chips.ans{border-bottom:2px solid var(--line);padding-bottom:10px}
 .chips button{border:2px solid var(--line);background:var(--bg)}
 #typed{width:100%;height:58px;font-size:20px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);margin-top:18px}
 .keys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0 18px}.keys button{padding:0;min-height:44px;font-size:19px}
 .fb{border-radius:16px;padding:16px;margin-top:20px}.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb p{margin-bottom:12px}
-.card{background:var(--red);color:#fff;border-radius:22px;min-height:250px;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:14px;margin:18px 0;font-size:27px;line-height:1.25;font-weight:750}
+.card{background:var(--main);color:#fff;border-radius:22px;min-height:250px;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:14px;margin:18px 0;font-size:27px;line-height:1.25;font-weight:750}
 .card small{font-weight:500}.card .cz{color:var(--sun)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ctl{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px;margin-bottom:22px}
 label{display:block;font-weight:650;margin-bottom:14px}select{display:block;width:100%;height:50px;margin-top:6px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px}
-.big{font-size:76px;line-height:1;font-weight:800;color:var(--redink);margin:20px 0 8px}
+.big{font-size:76px;line-height:1;font-weight:800;color:var(--mainink);margin:20px 0 8px}
 .warn{background:var(--sun);color:#2b2000;border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:15px}
 </style>
 </head>
@@ -89,7 +92,7 @@ label{display:block;font-weight:650;margin-bottom:14px}select{display:block;widt
 <div id="ver" aria-label="Version"></div>
 <main id="app"></main>
 <nav id="nav" aria-label="Bereiche">
-<button data-act="tab" data-v="line">Strecke</button><button data-act="tab" data-v="cards">Karten</button><button data-act="tab" data-v="gram">Grammatik</button><button data-act="tab" data-v="listen">Hören</button>
+<button data-act="tab" data-v="line" lang="cs">Zastávky</button><button data-act="tab" data-v="cards">Karten</button><button data-act="tab" data-v="gram">Grammatik</button><button data-act="tab" data-v="listen">Hören</button>
 </nav>
 <script src="lektionen.js"></script>
 <script src="sammlung.js"></script>
@@ -98,14 +101,14 @@ label{display:block;font-weight:650;margin-bottom:14px}select{display:block;widt
 {
 /* ---------- Inhalte aus lektionen.js ---------- */
 const STOPS=LEKTIONEN.flatMap(l=>l.stops);
-const TESTS=LEKTIONEN.map(l=>({id:l.n===1?'test':'test'+l.n,cz:'Konečná',de:`Endstation: Test zu Lektion ${l.n}`,test:true,L:l}));
+const TESTS=LEKTIONEN.map(l=>({id:l.n===1?'test':'test'+l.n,cz:'Konečná',de:`Endstation: Test zur Linka ${l.n}`,test:true,L:l}));
 const byId=id=>STOPS.find(s=>s.id===id)||TESTS.find(t=>t.id===id);
 const wordsOf=stops=>stops.flatMap(s=>s.words.map(w=>({cz:w[0],de:w[1]})));
 const ALL=wordsOf(STOPS);
 const lekN=n=>LEKTIONEN.find(l=>l.n===n);
 const lek=()=>LEKTIONEN.find(l=>l.n===S.lesson)||LEKTIONEN[0];
 
-const VERSION='2.0';
+const VERSION='2.2';
 /* ---------- Speicher ---------- */
 const KEY='cesky-cestou-v1';
 let S={best:{},box:{},sound:false,lesson:1,pause:4,src:'all',reach:0,tick:0,last:'',kind:'A',max:20,day:{d:0,n:0,c:0,ok:0}};
@@ -115,6 +118,8 @@ const lessonOf=id=>LEKTIONEN.find(l=>l.stops.some(s=>s.id===id))?.n||(id==='test
 if(!S.reach)S.reach=Math.max(1,...Object.keys(S.best).map(lessonOf));
 /* Karten aus Version 1 übernehmen */
 for(const k in S.box){const b=S.box[k];if(b.s==null)S.box[k]={s:b.n?Math.min(8,b.n+3):1,d:b.d,t:0,h:b.n?'1':'0'}}
+/* Karten, deren Text korrigiert wurde, behalten ihre Stufe */
+for(const[a,b]of Object.entries({'Je jí tři roky.':'Jsou jí tři roky.','Máme rezervaci na sedm hodin.':'Máme rezervaci na sedmou hodinu.','f:6:Jedu na ___.:kole':'f:6:Jedu do práce na ___.:kole','f:1:Dvě ___, prosím.:kávy':'f:1:Na stole jsou dvě ___.:kávy'}))if(S.box[a]){S.box[b]??=S.box[a];delete S.box[a]}
 const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 
 /* ---------- Helfer ---------- */
@@ -141,46 +146,42 @@ const speak=(t,l='cs')=>new Promise(done=>{
 const say=t=>{synth?.cancel();speak(t)};
 const canHear=()=>S.sound&&!!voice('cs');
 
-/* ---------- Strecke ---------- */
-const TRAM=`<svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Rote Prager Straßenbahn vor der Stadt">
-<circle cx="318" cy="62" r="30" fill="#fff" opacity=".75"/>
+/* ---------- Zastávky ---------- */
+/* Tschechisches Haltestellenzeichen, als Vektor nachgezeichnet */
+const SIGN=`<circle cx="966" cy="966" r="954" fill="#fff" stroke="#262e8a" stroke-width="24"/><path fill="#004b8d" d="M284 399A887 887 0 0 1 1648 399zM284 1532A887 887 0 0 0 1648 1532z"/>
+<path fill-rule="evenodd" d="M311 642H1605V667H1587L1626 830 1638 1075H1467A106 112 0 0 0 1257 1073H684A111 115 0 0 0 461 1073H284L290 900 329 660H311zM346 660L304 906H414L419 660zM435 658V831H622V658zM638 658V831H833V658zM850 658V831H1047L1045 658zM1063 660V831L1270 834V661zM1290 662V834L1492 837 1487 666zM1505 667L1512 838H1608L1569 667zM431 855V882H1610V861z"/>
+<g fill="#fff" stroke="#000" stroke-width="39"><ellipse cx="571" cy="1048" rx="75" ry="77"/><ellipse cx="1362" cy="1049" rx="73" ry="76"/></g>
+<text x="966" y="1437" text-anchor="middle" font-family="Arial,Roboto,Helvetica,sans-serif" font-weight="700" font-size="324" textLength="1309" lengthAdjust="spacingAndGlyphs" fill="#000">ZASTÁVKA</text>`;
+const scene=l=>`<svg class="scene" viewBox="60 0 280 240" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Tschechisches Haltestellenschild, Linie ${l.n}">
 <path fill="var(--far)" d="M-200 240V140h60l20-14 20 14h60v-22h16V96l8-22 8 22v22h22v-14h60v-20h10V66l7-24 7 24v18h12V66l7-24 7 24v18h10v26h50v-16l16-12 16 12v16h54V92h12V72q9-18 18 0v20h12v26h50l22-16 22 16h200v122z"/>
 <path fill="var(--near)" d="M-200 240v-78h70l24-18 24 18h64v-14h50v14h26l22-20 22 20h60v-20h44v20h40l24-18 24 18h56v-12h44v12h200v78z"/>
-<path fill="var(--road)" d="M-200 206h800v34h-800z"/><path stroke="#b9a5a2" stroke-width="2" d="M-200 218h800M-200 230h800"/>
-<path stroke="var(--road)" stroke-width="1.6" d="M-200 84h800"/><path fill="none" stroke="var(--road)" stroke-width="3" d="M182 112l22-14-20-13M170 85h32"/>
-<path fill="#1d1718" opacity=".35" d="M68 212h270l14 8H60z"/>
-<path fill="#c4161f" d="M84 112h232q16 0 20 16l10 50v24q0 8-8 8H66q-8 0-8-8v-68q0-22 26-22z"/>
-<path fill="#8f0d15" d="M58 188h288v14q0 8-8 8H66q-8 0-8-8z"/><path fill="#fff6e4" d="M58 170h287l2 10H58z"/>
-<path fill="#e8424a" d="M86 112h230q8 0 13 5H66q8-5 20-5z"/>
-<g fill="#263742"><rect x="70" y="126" width="34" height="36" rx="5"/><rect x="146" y="126" width="34" height="36" rx="5"/><rect x="186" y="126" width="34" height="36" rx="5"/><path d="M300 126h19q6 0 7 6l6 30h-32z"/></g>
-<g fill="#7fa3b3" opacity=".55"><path d="M74 158l16-28h9l-16 28zM150 158l16-28h9l-16 28zM190 158l16-28h9l-16 28zM305 158l12-28h5l-11 28z"/></g>
-<g fill="#263742" stroke="#fff6e4" stroke-width="2"><path d="M110 126h14v72h-14zM126 126h14v72h-14zM228 126h14v72h-14zM244 126h14v72h-14z"/></g><rect x="264" y="126" width="30" height="36" rx="5" fill="#263742"/>
-<rect x="150" y="98" width="68" height="14" rx="3" fill="#8f0d15"/><circle cx="338" cy="190" r="6" fill="#ffc935"/>
-<g fill="#1d1718"><circle cx="100" cy="210" r="11"/><circle cx="132" cy="210" r="11"/><circle cx="262" cy="210" r="11"/><circle cx="294" cy="210" r="11"/></g>
-<g fill="#a99"><circle cx="100" cy="210" r="4"/><circle cx="132" cy="210" r="4"/><circle cx="262" cy="210" r="4"/><circle cx="294" cy="210" r="4"/></g></svg>`;
+<path fill="var(--road)" d="M-200 222h800v18h-800z"/><path stroke="#7d8896" stroke-width="7" d="M200 150v76"/>
+<g transform="translate(118 6) scale(.0849)">${SIGN}</g>
+<rect x="152" y="178" width="96" height="30" rx="4" fill="#fff" stroke="#004b8d" stroke-width="2.5"/><text x="200" y="199.5" text-anchor="middle" font-size="19" font-weight="800" fill="#004b8d">Linka ${l.n}</text></svg>`;
 let tab='line',ses=null,hear=null;
 const nav=on=>{document.body.classList.toggle('quiet',!S.sound);$('#nav').hidden=!on;$('#nav').style.display=on?'':'none';document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
 const show=(h,n=true)=>{app.innerHTML=h;app.scrollTop=0;nav(n)};
 const views={
-line(){show(`${TRAM}<div class="in"><div class="head"><div><h1>Česky cestou</h1><span class="soft">Lektion ${lek().n}: ${lek().de}</span></div><button data-act="mute" aria-pressed="${S.sound}">${S.sound?'Ton an':'Ton aus'}</button></div>
-<div class="less" role="group" aria-label="Lektion wählen">${LEKTIONEN.map((l,i)=>`<button data-act="lesson" data-v="${l.n}" class="${S.best[TESTS[i].id]>=80?'done':''}" aria-label="Lektion ${l.n}: ${l.de}" aria-pressed="${l===lek()}">${l.n}</button>`).join('')}</div><div id="voice">${voiceWarn()}</div><ol class="stops">${[...lek().stops,TESTS[LEKTIONEN.indexOf(lek())]].map(s=>{const b=S.best[s.id];return`<li class="${b>=80?'done':''}"><button data-act="stop" data-v="${s.id}"><span><b lang="cs">${s.cz}</b><i>${s.de}</i></span><span class="pct">${b==null?'':b+' %'}</span></button></li>`}).join('')}</ol></div>`)},
+line(){show(`${scene(lek())}<div class="in"><div class="head"><h1>Česky cestou</h1><button data-act="mute" aria-pressed="${S.sound}">${S.sound?'Ton an':'Ton aus'}</button></div>
+<div class="less" role="group" aria-label="Linie wählen">${LEKTIONEN.map((l,i)=>`<button data-act="lesson" data-v="${l.n}" class="${S.best[TESTS[i].id]>=80?'done':''}" aria-label="Linka ${l.n}: ${l.de}" aria-pressed="${l===lek()}">${l.n}</button>`).join('')}</div>
+<section class="sheet"><div class="sign"><b class="num">${lek().n}</b><div><small lang="cs">Linka ${lek().n}, jízdní řád</small><h2>${lek().de}</h2></div></div><div id="voice">${voiceWarn()}</div><ol class="stops">${[...lek().stops,TESTS[LEKTIONEN.indexOf(lek())]].map(s=>{const b=S.best[s.id];return`<li class="${b>=80?'done':''}"><button data-act="stop" data-v="${s.id}"><span><b lang="cs">${s.cz}</b><i>${s.de}</i></span><span class="pct">${b==null?'':b+' %'}</span></button></li>`}).join('')}</ol></section></div>`)},
 cards(){
   const t=today(),st=stat(),p=pool(),seen=p.filter(c=>S.box[c.id]),due=seen.filter(c=>SRS.due(S.box[c.id],S.tick,t)).length;
   const steps=[1,2,3,4,5,6,7,8].map(i=>seen.filter(c=>S.box[c.id].s===i).length),top=Math.max(1,...steps),n=f=>p.filter(c=>SRS.flag(S.box[c.id])===f).length;
-  show(`<div class="in"><h2>Karteikarten</h2><p class="soft">Deine Sammlung hat ${p.length} Karten bis Lektion ${S.reach}: ${lekN(S.reach).de}. Übst du eine höhere Lektion, wächst sie mit.</p>
+  show(`<div class="in"><h2>Karteikarten</h2><p class="soft">Deine Sammlung hat ${p.length} Karten bis Linka ${S.reach}: ${lekN(S.reach).de}. Übst du auf einer höheren Linie, wächst sie mit.</p>
   <button class="go" data-act="deck">${due?`Lernen, ${due} fällig`:'Lernen'}</button>
   <p class="soft today">Heute: ${st.c} Karten, davon ${st.ok} gewusst und ${st.n} neu</p>
   <h3>Die acht Stufen</h3><div class="steps">${steps.map((x,i)=>`<div><span>${x}</span><i style="height:${x?Math.max(6,x/top*90):2}px"></i><b>${i+1}</b><small>${['3 K.','8 K.','20 K.','1 T.','3 T.','7 T.','21 T.','60 T.'][i]}</small></div>`).join('')}</div>
   <p class="soft">Darunter steht, wann eine Karte wiederkommt: nach so vielen Karten (K.) oder Tagen (T.).</p>
   <div class="flags">${Object.keys(FLAG).map(f=>`<button data-act="list" data-v="${f}"><b>${n(f)}</b><span class="flag ${f}">${FLAG[f]}</span></button>`).join('')}<button data-act="list" data-v="alle"><b>${p.length}</b><span>Alle ansehen</span></button></div>
   <label>Was möchtest du üben?<select id="kind">${opt(KIND,S.kind)}</select></label>
-  <div class="two"><label>Sammlung bis<select id="reach">${opt(Object.fromEntries(LEKTIONEN.map(l=>[l.n,'Lektion '+l.n])),S.reach)}</select></label><label>Neue pro Tag<select id="max">${opt({10:'10',20:'20',40:'40'},S.max)}</select></label></div>
+  <div class="two"><label>Sammlung bis<select id="reach">${opt(Object.fromEntries(LEKTIONEN.map(l=>[l.n,'Linka '+l.n])),S.reach)}</select></label><label>Neue pro Tag<select id="max">${opt({10:'10',20:'20',40:'40'},S.max)}</select></label></div>
   <details><summary>So arbeitet die Wiederholung</summary><p>Gewusst: eine Stufe hoch, die Karte kommt seltener. Sie verschwindet nie ganz. Kennst du ein Wort schon beim ersten Mal, startet es auf Stufe 3.</p><p>Nicht gewusst: drei Stufen zurück und nach wenigen Karten noch einmal.</p><p>Zwei Fehler bei den letzten sechs Antworten: Die Karte gilt als schwierig und kommt doppelt so oft, bis sie wieder sitzt.</p><p>Neue Karten kommen nur dazu, solange weniger als zehn frische in Arbeit sind.</p></details></div>`)},
 listen(){
   show(`<div class="in"><h2>Hörmodus</h2><p class="soft">Du hörst Deutsch, dann kommt eine Pause zum Nachdenken, dann zweimal Tschechisch. Lass den Bildschirm an, sonst stoppt das Vorlesen.</p><div id="voice">${voiceWarn()}</div>
   <div class="card" id="now" aria-live="off"><span>Bereit</span><small>Tippe auf Start</small></div>
   <div class="ctl"><button data-act="prev">Zurück</button><button class="go" id="play" data-act="play">Start</button><button data-act="next">Weiter</button></div>
-  <label>Inhalt<select id="src"><option value="all">Ganze Lektion ${lek().n}</option>${lek().stops.map(s=>`<option value="${s.id}">${s.cz}: ${s.de}</option>`).join('')}</select></label>
+  <label>Inhalt<select id="src"><option value="all">Ganze Linka ${lek().n}</option>${lek().stops.map(s=>`<option value="${s.id}">${s.cz}: ${s.de}</option>`).join('')}</select></label>
   <label>Pause zum Nachdenken<select id="pause"><option value="2">2 Sekunden</option><option value="4">4 Sekunden</option><option value="7">7 Sekunden</option></select></label></div>`);
   $('#src').value=S.src;$('#pause').value=S.pause;hear={i:0,run:0,on:false,list:srcList()}}
 };
@@ -189,7 +190,7 @@ const srcList=()=>wordsOf(S.src==='all'?lek().stops:[byId(S.src)]);
 /* ---------- Haltestelle ---------- */
 const openStop=id=>{
   const s=byId(id);if(s.test)return start(s);
-  show(`<div class="in"><p><button data-act="tab" data-v="line">Zur Strecke</button></p><h2 lang="cs">${s.cz}</h2><p class="soft">${s.de}</p>
+  show(`<div class="in"><p><button data-act="tab" data-v="line">Zu den Haltestellen</button></p><div class="sign plate"><b class="num">${lessonOf(id)}</b><div><small lang="cs">Zastávka</small><h2 lang="cs">${s.cz}</h2><span>${s.de}</span></div></div>
   <button class="go" data-act="start" data-v="${id}">Üben</button><div class="note">${s.note}</div>
   <ul class="words">${s.words.map(([c,d])=>`<li><div><b lang="cs">${c}</b><span class="soft">${d}</span></div>${sayBtn(c)}</li>`).join('')}</ul>
   <button class="go" data-act="start" data-v="${id}">Üben</button></div>`)};
@@ -231,8 +232,8 @@ const finish=()=>{
   if(s.gram)return show(`<div class="in"><h2>${p>=80?'Výborně!':'Dobrý začátek!'}</h2><p class="big">${p} %</p><p>${ses.ok} von ${ses.n} beim ersten Versuch richtig.</p><p><button class="go" data-act="gdrill" data-v="${s.gram}">Neue Runde</button></p><button data-act="tab" data-v="gram">Zur Grammatik</button></div>`,false);
   const L=LEKTIONEN.find(l=>l===s.L||l.stops.includes(s)),up=s.test&&LEKTIONEN[LEKTIONEN.indexOf(L)+1];
   const nx=s.test?null:L.stops[L.stops.indexOf(s)+1]||TESTS[LEKTIONEN.indexOf(L)];
-  show(`<div class="in"><h2>${p>=80?'Výborně! Halt geschafft.':'Dobrý začátek!'}</h2><p class="big">${p} %</p><p>${ses.ok} von ${ses.n} beim ersten Versuch richtig.${p<80?' Ab 80 % gilt der Halt als geschafft.':''}</p>
-  <p>${nx?`<button class="go" data-act="stop" data-v="${nx.id}">Nächster Halt: ${nx.cz}</button>`:up?`<button class="go" data-act="lesson" data-v="${up.n}">Weiter mit Lektion ${up.n}: ${up.de}</button>`:''}</p><div class="two"><button data-act="start" data-v="${s.id}">Noch einmal</button><button data-act="tab" data-v="line">Zur Strecke</button></div></div>`,false)};
+  show(`<div class="in"><h2>${p>=80?'Výborně! Haltestelle geschafft.':'Dobrý začátek!'}</h2><p class="big">${p} %</p><p>${ses.ok} von ${ses.n} beim ersten Versuch richtig.${p<80?' Ab 80 % gilt die Haltestelle als geschafft.':''}</p>
+  <p>${nx?`<button class="go" data-act="stop" data-v="${nx.id}">Nächste Haltestelle: ${nx.cz}</button>`:up?`<button class="go" data-act="lesson" data-v="${up.n}">Weiter mit Linka ${up.n}: ${up.de}</button>`:''}</p><div class="two"><button data-act="start" data-v="${s.id}">Noch einmal</button><button data-act="tab" data-v="line">Zu den Haltestellen</button></div></div>`,false)};
 
 /* ---------- Karten: zentrale Sammlung ---------- */
 const KIND={A:'Alles',W:'Wörter',S:'Ganze Sätze',V:'Verben',F:'Fälle'},FLAG={neu:'Neu',lernt:'Lernt',festigt:'Festigt',sitzt:'Sitzt',schwierig:'Schwierig'};
@@ -273,23 +274,23 @@ const openList=f=>{L={f,k:S.kind,q:'',n:60};
 let G1={v:'dělat',g:'alle',z:'p'};
 const best=id=>S.best[id]==null?'':S.best[id]+' %';
 const link=(act,v,t,d,id)=>`<li><button data-act="${act}" data-v="${v}"><span><b>${t}</b><i>${d}</i></span><span class="pct">${best(id)}</span></button></li>`;
-views.gram=()=>show(`<div class="in"><h2>Grammatik</h2><p class="soft">Hier ist alles gesammelt, unabhängig von der Lektion.</p>
+views.gram=()=>show(`<div class="in"><h2>Grammatik</h2><p class="soft">Hier ist alles gesammelt, unabhängig von der Linie.</p>
 <ul class="rowsl">${link('gverb','','Verben beugen',`${VERBEN.length} Verben in Gegenwart, Vergangenheit und Zukunft`,'g:verb')}${link('gsent','','Sätze bauen',`${SATZBAU.length} Regeln und ganze Sätze zum Üben`,'g:satz')}</ul>
 <h3>Die sieben Fälle</h3><ul class="rowsl">${FALL.slice(1).map((f,i)=>link('gcase',i+1,`${i+1}. ${f.n}`,`${f.f} ${f.d}`,'g:fall'+(i+1))).join('')}</ul>
-<p><button class="go" data-act="gdrill" data-v="fall0">Alle Fälle gemischt üben</button></p><h3>Persönliche Fürwörter</h3>
+<p><button class="go" data-act="gdrill" data-v="fall0">Alle Fälle gemischt üben</button></p><h3>Persönliche Fürwörter</h3><p class="soft">Bei zwei Formen steht die zweite nach Präpositionen: vidím ho, aber pro něj.</p>
 <div class="scroll"><table><tr><th>Fall</th>${PRON[0].map(p=>`<th>${p}</th>`).join('')}</tr>${PRON.map((r,i)=>r.length&&i?`<tr><td>${i+1}.</td>${r.map(x=>`<td lang="cs">${x}</td>`).join('')}</tr>`:'').join('')}</table></div></div>`);
 const back='<p><button data-act="tab" data-v="gram">Zur Grammatik</button></p>';
 const vtab=()=>{const v=VERBEN.find(x=>x.inf===G1.v);
   $('#vtab').innerHTML=`<p class="soft">${VGRUPPE[v.g]}, Bedeutung: ${v.de}</p>${Object.keys(ZEIT).map(z=>`<h3>${ZEIT[z]}</h3><table>${beuge(v,z).map(r=>`<tr><td class="soft">${r.cz}</td><td lang="cs"><b>${r.a}</b>${r.alt.length?` <span class="soft">auch ${r.alt[0]}</span>`:''}</td></tr>`).join('')}</table>`).join('')}`};
 const gverb=()=>{show(`<div class="in">${back}<h2>Verben beugen</h2>
-<div class="note"><p>Die Endung zeigt die Person. Es gibt vier regelmäßige Gruppen: <b>dělám</b>, <b>mluvím</b>, <b>pracuju</b>, <b>piju</b>. Lerne immer Infinitiv und ich-Form zusammen.</p><p><b>Vergangenheit:</b> l-Form plus jsem, jsi, jsme, jste. Eine Frau hängt -a an: dělala jsem.</p><p><b>Zukunft:</b> budu, budeš, bude … plus Infinitiv. Ausnahmen: půjdu (ich werde gehen), pojedu (ich werde fahren).</p></div>
+<div class="note"><p>Die Endung zeigt die Person. Es gibt vier regelmäßige Gruppen: <b>dělám</b>, <b>mluvím</b>, <b>pracuju</b>, <b>piju</b>. Lerne immer Infinitiv und ich-Form zusammen.</p><p><b>Vergangenheit:</b> l-Form plus jsem, jsi, jsme, jste. Bei er, sie und oni steht die l-Form allein: dělal, dělali. Eine Frau hängt -a an: dělala jsem. Aus jsi und se wird ses: učil ses.</p><p>Siezt du einen Mann, sagst du <b>dělal jste</b>, bei einer Frau <b>dělala jste</b>. <b>Dělali jste</b> gilt für mehrere.</p><p><b>Zukunft:</b> budu, budeš, bude … plus Infinitiv. Bei být reicht budu allein. Ausnahmen: půjdu (ich werde gehen), pojedu (ich werde fahren).</p><p>Verben für eine abgeschlossene Handlung bilden kein budu. Ihre Gegenwartsform meint schon die Zukunft: koupím (ich werde kaufen), přijdu (ich werde kommen).</p></div>
 <div class="two"><label>Gruppe<select id="vgroup">${opt({alle:'Alle Gruppen',a:'-ám, -áš',i:'-ím, -íš',u:'-uju, -uješ',e:'-u, -eš',x:'Unregelmäßig'},G1.g)}</select></label><label>Zeit<select id="vtime">${opt({...ZEIT,x:'Gemischt'},G1.z)}</select></label></div>
 <button class="go" data-act="gdrill" data-v="verb">Üben</button><label class="gap">Verb nachschlagen<select id="vsel">${opt(Object.fromEntries(VERBEN.map(v=>[v.inf,`${v.inf} (${v.de})`])),G1.v)}</select></label><div id="vtab"></div></div>`);vtab()};
 const gcase=n=>{n=+n;const f=FALL[n];show(`<div class="in">${back}<h2>${n}. Fall: ${f.n}</h2><p class="soft">${f.f} ${f.d}</p>
 <div class="note"><p>${f.u}</p>${f.p?`<p><b>Präpositionen:</b> ${f.p}</p>`:''}</div><button class="go" data-act="gdrill" data-v="fall${n}">Üben</button>
 <h3>Beispiele</h3><ul class="words">${FALLSATZ.filter(x=>x.c===n).slice(0,6).map(x=>`<li><div><b lang="cs">${x.q.replace('___',`<mark>${x.a}</mark>`)}</b><span class="soft">${x.de}</span></div>${sayBtn(x.q.replace('___',x.a))}</li>`).join('')}</ul>
 <h3>Endungen</h3><table><tr><th>Einzahl</th><th>Mehrzahl</th></tr>${MUSTER.map(m=>`<tr><td colspan="2" class="soft kind">${m.art}</td></tr><tr><td lang="cs"><b>${m.sg[n-1]}</b></td><td lang="cs"><b>${m.pl[n-1]}</b></td></tr>`).join('')}</table></div>`)};
-const gsent=()=>show(`<div class="in">${back}<h2>Sätze bauen</h2><button class="go" data-act="gdrill" data-v="satz">Üben</button><p class="soft">Du bekommst Sätze bis Lektion ${S.reach}. So weit reicht deine Sammlung.</p>
+const gsent=()=>show(`<div class="in">${back}<h2>Sätze bauen</h2><button class="go" data-act="gdrill" data-v="satz">Üben</button><p class="soft">Du bekommst Sätze bis Linka ${S.reach}. So weit reicht deine Sammlung.</p>
 ${SATZBAU.map(([t,d,ex])=>`<h3>${t}</h3><p>${d}</p><ul class="words">${ex.map(([c,g])=>`<li><div><b lang="cs">${c}</b><span class="soft">${g}</span></div>${sayBtn(c)}</li>`).join('')}</ul>`).join('')}</div>`);
 const verbQ=()=>{
   const list=VERBEN.filter(v=>G1.g==='alle'||v.g===G1.g);
@@ -299,7 +300,7 @@ const verbQ=()=>{
     return i%2?{t:'type',q,sub,a:r.a,alt:r.alt,verb:true}:{t:'pick',q,sub,a:r.a,o,full:r.a}})};
 const caseQ=n=>mix(FALLSATZ.filter(x=>!n||x.c===n)).slice(0,12).map((x,i)=>{
   const sub=`${x.de} (${x.base})`,full=x.q.replace('___',x.a),o=[...new Set([x.base,...x.o])].filter(a=>norm(a)!==norm(x.a)).slice(0,2);
-  return i%3===2?{t:'type',q:x.q,sub,a:x.a,full}:{t:'pick',q:x.q,sub,a:x.a,o,full}});
+  return i%3===2?{t:'type',q:x.q,sub,a:x.a,alt:FALLALT[x.a],full}:{t:'pick',q:x.q,sub,a:x.a,o,full}});
 const satzQ=()=>mix(KARTEN.filter(c=>{const w=c.cz.replace(/[.?!]$/,'').split(' ');return c.kind==='S'&&c.L<=S.reach&&w.length>2&&w.length<8&&!/[,.!?]/.test(w.join(''))&&new Set(w).size===w.length})).slice(0,10).map(c=>({t:'order',de:c.de,a:c.cz}));
 const gdrill=v=>{const n=+v.slice(4);
   run({id:'g:'+v,gram:v},v==='verb'?verbQ():v==='satz'?satzQ():caseQ(n))};
@@ -329,7 +330,7 @@ opt(v,b){if(ses.locked)return;const ok=ses.opts[v]===ses.e.a;document.querySelec
 chip(v){if(!ses.locked){ses.built.push(+v);drawChips()}},unchip(v){if(!ses.locked){ses.built=ses.built.filter(i=>i!==+v);drawChips()}},
 key(v){const t=$('#typed');if(ses.locked)return;const a=t.selectionStart,z=t.selectionEnd;t.value=t.value.slice(0,a)+v+t.value.slice(z);t.focus();t.setSelectionRange(a+1,a+1)},
 check(){if(ses.locked)return;const e=ses.e;
-  if(e.t==='order'){const ok=norm(ses.built.map(i=>ses.chips[i]).join(' '))===norm(e.a);return judge(ok,ok?'':'Üblich ist diese Stellung:')}
+  if(e.t==='order'){const t=norm(ses.built.map(i=>ses.chips[i]).join(' ')),same=t===norm(e.a),ok=same||(STELLUNG[e.a]||[]).some(x=>norm(x)===t);return judge(ok,same?'':ok?'So geht es auch. Am üblichsten ist:':'Üblich ist diese Stellung:')}
   let t=$('#typed').value;if(!t.trim())return $('#typed').focus();if(e.verb)t=t.trim().replace(/^(já|ty|ona|on|my|vy|oni)\s+/i,'');const good=[e.a,...(e.alt||[])];
   const exact=good.some(a=>norm(t)===norm(a)),near=good.some(a=>bare(t)===bare(a));$('#typed').readOnly=true;judge(near,near&&!exact?'Achte noch auf Häkchen und Striche.':'')},
 on(){ses.i++;ask()},deck:deal,flip:()=>card(true),list:openList,more(){L.n+=100;listing()},gverb,gcase,gsent,gdrill,
