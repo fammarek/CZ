@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Česky cestou</title>
-<meta name="claude:search" content="Tschechisch-Lern-App fürs Handy für deutschsprachige Anfänger. Lektion 1 als Straßenbahnlinie mit sechs Haltestellen: Begrüßen, Vorstellen, být, dělat, Zahlen 0 bis 10 und Test. Mit Übungen, Karteikarten mit Wiederholung und Hörmodus. Vokabeltrainer, Sprachkurs, rote Prager Tram.">
+<meta name="claude:search" content="Tschechisch-Lern-App fürs Handy für deutschsprachige Anfänger. Lektion 1 als Straßenbahnlinie mit sechs Haltestellen: Begrüßen, Vorstellen, být, dělat, Zahlen 0 bis 10 und Test. Mit Übungen, Karteikarten mit Wiederholung und zuschaltbarem Hörmodus. Vokabeltrainer, Sprachkurs, rote Prager Tram.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b5121b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -28,6 +28,7 @@ button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;min-height:48px;border:0;border-radius:14px;background:var(--panel);padding:10px 16px;touch-action:manipulation}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .go{background:var(--red);color:#fff;font-weight:700;width:100%;font-size:18px;min-height:56px}
+.quiet .say,.quiet #voice,.quiet nav [data-v=listen]{display:none}
 .head button{flex:none;white-space:nowrap}
 .scene{display:block;width:100%;height:clamp(210px,36vh,320px);background:var(--sky)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
@@ -135,7 +136,7 @@ const ALL=STOPS.flatMap(s=>s.words.map(w=>({cz:w[0],de:w[1]})));
 
 /* ---------- Speicher ---------- */
 const KEY='cesky-cestou-v1';
-let S={best:{},box:{},mute:false,pause:4,src:'all'};
+let S={best:{},box:{},sound:false,pause:4,src:'all'};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
@@ -162,7 +163,7 @@ const speak=(t,l='cs')=>new Promise(done=>{
   const end=setTimeout(()=>done(false),3000+t.length*180);
   u.onend=u.onerror=()=>{clearTimeout(end);done(true)};synth.speak(u)});
 const say=t=>{synth?.cancel();speak(t)};
-const canHear=()=>!S.mute&&!!voice('cs');
+const canHear=()=>S.sound&&!!voice('cs');
 
 /* ---------- Strecke ---------- */
 const TRAM=`<svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Rote Prager Straßenbahn vor der Stadt">
@@ -182,10 +183,10 @@ const TRAM=`<svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYM
 <g fill="#1d1718"><circle cx="100" cy="210" r="11"/><circle cx="132" cy="210" r="11"/><circle cx="262" cy="210" r="11"/><circle cx="294" cy="210" r="11"/></g>
 <g fill="#a99"><circle cx="100" cy="210" r="4"/><circle cx="132" cy="210" r="4"/><circle cx="262" cy="210" r="4"/><circle cx="294" cy="210" r="4"/></g></svg>`;
 let tab='line',ses=null,hear=null;
-const nav=on=>{$('#nav').hidden=!on;$('#nav').style.display=on?'':'none';document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
+const nav=on=>{document.body.classList.toggle('quiet',!S.sound);$('#nav').hidden=!on;$('#nav').style.display=on?'':'none';document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
 const show=(h,n=true)=>{app.innerHTML=h;app.scrollTop=0;nav(n)};
 const views={
-line(){show(`${TRAM}<div class="in"><div class="head"><div><h1>Česky cestou</h1><span class="soft">Lektion 1, etwa 5 Minuten je Halt</span></div><button data-act="mute" aria-pressed="${S.mute}">${S.mute?'Ton aus':'Ton an'}</button></div>
+line(){show(`${TRAM}<div class="in"><div class="head"><div><h1>Česky cestou</h1><span class="soft">Lektion 1, etwa 5 Minuten je Halt</span></div><button data-act="mute" aria-pressed="${S.sound}">${S.sound?'Ton an':'Ton aus'}</button></div>
 <div id="voice">${voiceWarn()}</div><ol class="stops">${[...STOPS,TEST].map(s=>{const b=S.best[s.id];return`<li class="${b>=80?'done':''}"><button data-act="stop" data-v="${s.id}"><span><b lang="cs">${s.cz}</b><i>${s.de}</i></span><span class="pct">${b==null?'':b+' %'}</span></button></li>`}).join('')}</ol></div>`)},
 cards(){
   const t=today(),due=ALL.filter(w=>S.box[w.cz]&&S.box[w.cz].d<=t),fresh=ALL.filter(w=>!S.box[w.cz]).slice(0,8);
@@ -215,6 +216,7 @@ const others=(s,w,k)=>mix(s.words.filter(x=>x[0]!==w[0]&&!/telefonní/.test(x[0]
 const gen=(s,n)=>mix(s.words.filter(x=>!/telefonní/.test(x[0]))).slice(0,n).map((w,i)=>{
   const k=i%3;
   if(k===0&&canHear())return{t:'pick',hear:w[0],q:'Was hörst du?',a:w[1],o:others(s,w,1),say:w[0]};
+  if(k===0)return{t:'pick',q:w[0],a:w[1],o:others(s,w,1),say:w[0]};
   if(k===1&&w[0].length<18)return{t:'type',q:w[1],a:w[0]};
   return{t:'pick',q:w[1],a:w[0],o:others(s,w,0)}});
 const start=s=>{
@@ -240,7 +242,7 @@ const judge=(ok,hint='')=>{
   if(ok&&!e.again)ses.ok++;
   if(!ok&&ses.s!==TEST&&!e.again)ses.q.push({...e,again:true});
   $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><p><b>${ok?'Richtig!':'Noch nicht.'}</b> ${hint}<br><span lang="cs">${esc(full(e))}</span>${e.say?`: ${esc(e.a)}`:''}</p><button class="go" id="on" data-act="on">Weiter</button></div>`;
-  if(!S.mute)say(full(e));$('#on').focus({preventScroll:true});$('#fb').scrollIntoView({block:'end'})};
+  if(S.sound)say(full(e));$('#on').focus({preventScroll:true});$('#fb').scrollIntoView({block:'end'})};
 const finish=()=>{
   const p=Math.round(ses.ok/ses.n*100),s=ses.s;S.best[s.id]=Math.max(p,S.best[s.id]||0);save();
   const nx=s===TEST?null:STOPS[STOPS.indexOf(s)+1]||TEST;
@@ -255,7 +257,7 @@ const card=open=>{
   show(`<div class="in"><div class="bar"><button data-act="tab" data-v="cards">Beenden</button><div><span style="width:${deck.i/deck.q.length*100}%"></span></div></div>
   ${open?`<div class="card"><small>${w.de}</small><span class="cz" lang="cs">${w.cz}</span>${sayBtn(w.cz)}</div><div class="two"><button data-act="grade" data-v="0">Nochmal</button><button class="go" data-act="grade" data-v="1">Gewusst</button></div>`
   :`<button class="card" data-act="flip"><span>${w.de}</span><small>Sag es auf Tschechisch, dann tippe</small></button>`}</div>`,false);
-  if(open&&!S.mute)say(w.cz)};
+  if(open&&S.sound)say(w.cz)};
 
 /* ---------- Hörmodus ---------- */
 let lock=null;
@@ -277,7 +279,7 @@ const step=d=>{const on=hear.on;halt();hear.i=(hear.i+d+hear.list.length)%hear.l
 /* ---------- Bedienung ---------- */
 const acts={
 tab(v){halt();ses=null;tab=v;views[v]()},stop:v=>openStop(v),start:v=>start(v==='test'?TEST:STOPS.find(s=>s.id===v)),say,
-mute(){S.mute=!S.mute;synth?.cancel();save();views.line()},quit(){synth?.cancel();ses=null;views.line()},
+mute(){S.sound=!S.sound;synth?.cancel();save();views.line()},quit(){synth?.cancel();ses=null;views.line()},
 opt(v,b){if(ses.locked)return;const ok=ses.opts[v]===ses.e.a;document.querySelectorAll('.opts button').forEach((x,i)=>{if(ses.opts[i]===ses.e.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');judge(ok)},
 chip(v){if(!ses.locked){ses.built.push(+v);drawChips()}},unchip(v){if(!ses.locked){ses.built=ses.built.filter(i=>i!==+v);drawChips()}},
 key(v){const t=$('#typed');if(ses.locked)return;const a=t.selectionStart,z=t.selectionEnd;t.value=t.value.slice(0,a)+v+t.value.slice(z);t.focus();t.setSelectionRange(a+1,a+1)},
