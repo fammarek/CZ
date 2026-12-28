@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Česky cestou</title>
+<meta name="claude:search" content="Tschechisch-Lern-App fürs Handy für deutschsprachige Anfänger. Lektion 1 als Straßenbahnlinie mit sechs Haltestellen: Begrüßen, Vorstellen, být, dělat, Zahlen 0 bis 10 und Test. Mit Übungen, Karteikarten mit Wiederholung und Hörmodus. Vokabeltrainer, Sprachkurs, rote Prager Tram.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b5121b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#171314);--ink:light-dark(#1d1718,#f6eeee);--soft:light-dark(#6a5d5f,#b9a9ab);
+--red:light-dark(#b5121b,#c9202a);--redink:light-dark(#b5121b,#ff8a8a);--panel:light-dark(#f6eff0,#261f20);--line:light-dark(#dccfd1,#43383a);
+--sun:#ffc935;--ok:light-dark(#13693f,#7fdcab);--okbg:light-dark(#dcf3e6,#12351f);--badbg:light-dark(#fde3e1,#451a1b);
+--sky:light-dark(#ffd98a,#3a2230);--far:light-dark(#f0a860,#5a2f40);--near:light-dark(#c9663f,#7a3a42);--road:light-dark(#4b3a3d,#0e0b0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+main{flex:1;overflow-y:auto;overflow-x:hidden}
+.in{max-width:620px;margin:auto;padding:20px 18px 32px}
+h1{font-size:34px;line-height:1.05;margin:0;font-weight:800}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:800}
+p{margin:0 0 14px}.soft{color:var(--soft)}small{font-size:14px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:0;border-radius:14px;background:var(--panel);padding:10px 16px;touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{background:var(--red);color:#fff;font-weight:700;width:100%;font-size:18px;min-height:56px}
+.head button{flex:none;white-space:nowrap}
+.scene{display:block;width:100%;height:clamp(210px,36vh,320px);background:var(--sky)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.stops{list-style:none;margin:0;padding:0}
+.stops li{position:relative;padding-left:44px}
+.stops li::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:6px;background:var(--red)}
+.stops li:first-child::before{top:36px}.stops li:last-child::before{bottom:calc(100% - 36px)}
+.stops li::after{content:"";position:absolute;left:5px;top:24px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:6px solid var(--red)}
+.stops li.done::after{background:var(--sun)}
+.stops button{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;gap:10px;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:72px}
+.stops li:last-child button{border:0}
+.stops b{display:block;font-size:19px;line-height:1.2}.stops i{font-style:normal;color:var(--soft);font-size:15px}
+.pct{flex:none;font-weight:700;color:var(--redink)}
+nav{display:flex;border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border-radius:0;min-height:60px;font-weight:600;color:var(--soft);border-top:4px solid transparent}
+nav button[aria-current=page]{color:var(--redink);border-top-color:var(--red)}
+.note{background:var(--panel);border-radius:16px;padding:16px;margin:14px 0 20px}.note p:last-child{margin:0}
+.conj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin:0 0 12px}
+.conj div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+.words{list-style:none;padding:0;margin:0 0 20px}
+.words li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+.words div{flex:1}.words b{display:block;font-size:18px;line-height:1.3}
+.say{flex:none;width:48px;height:48px;padding:12px;border-radius:50%;background:var(--red);color:#fff}
+.say svg{display:block;width:24px;height:24px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.bar div{flex:1;height:10px;border-radius:9px;background:var(--panel);overflow:hidden}.bar span{display:block;height:100%;background:var(--red)}
+.q{font-size:26px;line-height:1.25;font-weight:750;margin:4px 0 8px;overflow-wrap:break-word}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opts button{text-align:left;font-size:18px;min-height:56px;border:2px solid var(--line);background:var(--bg)}
+.opts .right{background:var(--okbg);border-color:var(--ok)}.opts .wrong{background:var(--badbg);border-color:var(--redink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;margin-top:18px}
+.chips.ans{border-bottom:2px solid var(--line);padding-bottom:10px}
+.chips button{border:2px solid var(--line);background:var(--bg)}
+#typed{width:100%;height:58px;font-size:20px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);margin-top:18px}
+.keys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0 18px}.keys button{padding:0;min-height:44px;font-size:19px}
+.fb{border-radius:16px;padding:16px;margin-top:20px}.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb p{margin-bottom:12px}
+.card{background:var(--red);color:#fff;border-radius:22px;min-height:250px;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:14px;margin:18px 0;font-size:27px;line-height:1.25;font-weight:750}
+.card small{font-weight:500}.card .cz{color:var(--sun)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ctl{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px;margin-bottom:22px}
+label{display:block;font-weight:650;margin-bottom:14px}select{display:block;width:100%;height:50px;margin-top:6px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px}
+.big{font-size:76px;line-height:1;font-weight:800;color:var(--redink);margin:20px 0 8px}
+.warn{background:var(--sun);color:#2b2000;border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" aria-label="Bereiche">
+<button data-act="tab" data-v="line">Strecke</button><button data-act="tab" data-v="cards">Karten</button><button data-act="tab" data-v="listen">Hören</button>
+</nav>
+<script>
+{
+/* ---------- Inhalte Lektion 1: eigene Texte ----------
+   words: [Tschechisch, Deutsch]
+   ex: gap = Lücke, pick = Auswahl, order = Satz bauen; o = falsche Antworten, say = wird vorgelesen */
+const STOPS=[
+{id:'pozdravy',cz:'Pozdravy',de:'Begrüßen und bedanken',
+note:'<p><b>Dobrý den</b> passt bei allen, die du siezt. <b>Ahoj</b> sagst du nur zu Leuten, die du duzt, zur Begrüßung und zum Abschied. Ebenso locker ist <b>čau</b>.</p><p>Betont wird im Tschechischen immer die erste Silbe. Ein Strich wie in <b>á</b> macht den Vokal lang, nicht betont.</p>',
+words:[['Dobrý den','Guten Tag'],['Dobré ráno','Guten Morgen'],['Dobrý večer','Guten Abend'],['Dobrou noc','Gute Nacht'],['Na shledanou','Auf Wiedersehen'],['Ahoj','Hallo (per Du)'],['Děkuju','Danke'],['Prosím','Bitte'],['Promiňte','Entschuldigen Sie'],['Ano','Ja'],['Ne','Nein']],
+ex:[{t:'pick',q:'Du betrittst eine Bäckerei in Prag. Was sagst du?',a:'Dobrý den',o:['Dobrou noc','Ahoj']},
+{t:'pick',q:'Du gehst nach dem Einkauf aus dem Laden.',a:'Na shledanou',o:['Dobré ráno','Promiňte']},
+{t:'pick',q:'Dein guter Freund Petr steht vor der Tür.',a:'Ahoj',o:['Na shledanou','Dobrou noc']},
+{t:'gap',q:'___ noc!',de:'Gute Nacht!',a:'Dobrou',o:['Dobrý','Dobré']},
+{t:'gap',q:'___ ráno!',de:'Guten Morgen!',a:'Dobré',o:['Dobrý','Dobrou']},
+{t:'gap',q:'___ večer!',de:'Guten Abend!',a:'Dobrý',o:['Dobré','Dobrou']}]},
+{id:'predstaveni',cz:'Kdo jsi?',de:'Sich vorstellen, du und Sie',
+note:'<p><b>ty</b> heißt du, <b>vy</b> heißt Sie (und auch ihr). Am Verb hörst du den Unterschied: jmenuj<b>eš</b> per Du, jmenuj<b>ete</b> per Sie.</p><p>Das kleine <b>se</b> steht fast immer an zweiter Stelle: Jak <b>se</b> máš? Jmenuju <b>se</b> Jan.</p>',
+words:[['Jak se jmenuješ?','Wie heißt du?'],['Jak se jmenujete?','Wie heißen Sie?'],['Jmenuju se Jan.','Ich heiße Jan.'],['Odkud jsi?','Woher kommst du?'],['Odkud jste?','Woher kommen Sie?'],['Jsem z Německa.','Ich komme aus Deutschland.'],['Těší mě.','Freut mich.'],['Jak se máš?','Wie geht es dir?'],['Jak se máte?','Wie geht es Ihnen?'],['Mám se dobře.','Mir geht es gut.'],['A ty?','Und du?'],['A vy?','Und Sie?']],
+ex:[{t:'pick',q:'Du fragst deine neue Nachbarin höflich nach dem Namen.',a:'Jak se jmenujete?',o:['Jak se jmenuješ?','Jak se máte?']},
+{t:'pick',q:'Jemand sagt: „Těší mě.“ Was bedeutet das?',a:'Freut mich.',o:['Mir geht es gut.','Und du?'],say:'Těší mě.'},
+{t:'gap',q:'Mám se dobře. A ___?',de:'Mir geht es gut. Und Ihnen?',a:'vy',o:['ty','se']},
+{t:'gap',q:'Jmenuju ___ Jan.',de:'Ich heiße Jan.',a:'se',o:['je','z']},
+{t:'order',de:'Wie heißen Sie?',a:'Jak se jmenujete?'},
+{t:'order',de:'Ich komme aus Deutschland.',a:'Jsem z Německa.'}]},
+{id:'byt',cz:'Být',de:'Das Verb „sein“',
+note:'<div class="conj"><div>já <b>jsem</b></div><div>my <b>jsme</b></div><div>ty <b>jsi</b></div><div>vy <b>jste</b></div><div>on, ona <b>je</b></div><div>oni <b>jsou</b></div></div><p>Die Pronomen lässt man meist weg: <b>Jsem doma</b> reicht.</p><p>Verneinen geht mit <b>ne-</b>: nejsem, nejsi, nejsme, nejste, nejsou. Ausnahme: <b>je</b> wird zu <b>není</b>.</p>',
+words:[['Jsem doma.','Ich bin zu Hause.'],['Jsi učitel?','Bist du Lehrer?'],['Je tady Petr?','Ist Petr hier?'],['Jsme v Praze.','Wir sind in Prag.'],['Jste z Česka?','Sind Sie aus Tschechien?'],['Eva a Petr jsou tady.','Eva und Petr sind hier.'],['Nejsem z Prahy.','Ich bin nicht aus Prag.'],['Petr není doma.','Petr ist nicht zu Hause.']],
+ex:[{t:'gap',q:'Já ___ z Německa.',de:'Ich bin aus Deutschland.',a:'jsem',o:['jsi','jsou']},
+{t:'gap',q:'Ty ___ doma?',de:'Bist du zu Hause?',a:'jsi',o:['jste','je']},
+{t:'gap',q:'Eva ___ učitelka.',de:'Eva ist Lehrerin.',a:'je',o:['jsou','jsem']},
+{t:'gap',q:'My ___ v Praze.',de:'Wir sind in Prag.',a:'jsme',o:['jste','jsem']},
+{t:'gap',q:'Oni ___ tady.',de:'Sie (mehrere) sind hier.',a:'jsou',o:['jste','je']},
+{t:'gap',q:'Petr ___ doma.',de:'Petr ist nicht zu Hause.',a:'není',o:['nejsem','nejsou']},
+{t:'order',de:'Eva und Petr sind hier.',a:'Eva a Petr jsou tady.'}]},
+{id:'delat',cz:'Dělat',de:'Das Verb „machen“',
+note:'<div class="conj"><div>já <b>dělám</b></div><div>my <b>děláme</b></div><div>ty <b>děláš</b></div><div>vy <b>děláte</b></div><div>on, ona <b>dělá</b></div><div>oni <b>dělají</b></div></div><p>Viele Verben auf <b>-at</b> gehen genauso. Auch <b>mít</b> (haben) hat diese Endungen: mám, máš, má.</p><p><b>Nic nedělám</b> heißt wörtlich „Nichts nicht-mache ich“. Im Tschechischen wird doppelt verneint.</p>',
+words:[['Co děláš?','Was machst du?'],['Co děláte?','Was machen Sie?'],['Co dělá Eva?','Was macht Eva?'],['Dělám kávu.','Ich mache Kaffee.'],['Děláme večeři.','Wir machen Abendessen.'],['Děti dělají úkoly.','Die Kinder machen Hausaufgaben.'],['Nic nedělám.','Ich mache nichts.']],
+ex:[{t:'gap',q:'Já ___ kávu.',de:'Ich mache Kaffee.',a:'dělám',o:['děláš','dělá']},
+{t:'gap',q:'Co ___ ty?',de:'Was machst du?',a:'děláš',o:['děláte','dělám']},
+{t:'gap',q:'Co ___ Eva?',de:'Was macht Eva?',a:'dělá',o:['dělají','děláš']},
+{t:'gap',q:'My ___ večeři.',de:'Wir machen Abendessen.',a:'děláme',o:['děláte','dělám']},
+{t:'gap',q:'Děti ___ úkoly.',de:'Die Kinder machen Hausaufgaben.',a:'dělají',o:['dělá','děláme']},
+{t:'gap',q:'Nic ___.',de:'Ich mache nichts.',a:'nedělám',o:['dělám','nejsem']},
+{t:'order',de:'Die Kinder machen Hausaufgaben.',a:'Děti dělají úkoly.'}]},
+{id:'cisla',cz:'Čísla 0–10',de:'Zahlen und Telefonnummer',
+note:'<p>Beim Sprechen hörst du bei <b>sedm</b> und <b>osm</b> meist ein kleines u: „sedum“, „osum“.</p><p>Eins und zwei richten sich nach dem Wort dahinter: <b>jeden</b> čaj, <b>jedna</b> káva, <b>jedno</b> pivo; <b>dva</b> čaje, <b>dvě</b> kávy, <b>dvě</b> piva.</p>',
+words:[['nula','0, null'],['jedna','1, eins'],['dva','2, zwei'],['tři','3, drei'],['čtyři','4, vier'],['pět','5, fünf'],['šest','6, sechs'],['sedm','7, sieben'],['osm','8, acht'],['devět','9, neun'],['deset','10, zehn'],['Jaké je vaše telefonní číslo?','Wie ist Ihre Telefonnummer?']],
+ex:[{t:'pick',q:'dva + tři = ?',a:'pět',o:['šest','čtyři']},{t:'pick',q:'deset − jedna = ?',a:'devět',o:['deset','sedm']},
+{t:'pick',q:'čtyři + čtyři = ?',a:'osm',o:['sedm','šest']},{t:'pick',q:'sedm − sedm = ?',a:'nula',o:['jedna','dva']},
+{t:'gap',q:'___ pivo, prosím.',de:'Ein Bier, bitte.',a:'Jedno',o:['Jedna','Jeden']},
+{t:'gap',q:'___ kávy, prosím.',de:'Zwei Kaffee, bitte.',a:'Dvě',o:['Dva','Jedna']}]}
+];
+const TEST={id:'test',cz:'Konečná',de:'Endstation: Test zu Lektion 1'};
+const ALL=STOPS.flatMap(s=>s.words.map(w=>({cz:w[0],de:w[1]})));
+
+/* ---------- Speicher ---------- */
+const KEY='cesky-cestou-v1';
+let S={best:{},box:{},mute:false,pause:4,src:'all'};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+
+/* ---------- Helfer ---------- */
+const $=q=>document.querySelector(q),app=$('#app');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.normalize('NFC').toLowerCase().replace(/[.,!?„“"]/g,'').replace(/\s+/g,' ').trim().replace(/jmenuji/g,'jmenuju').replace(/děkuji/g,'děkuju');
+const bare=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/dekuji/g,'dekuju');
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.2a8.5 8.5 0 0 1 0 11.6"/></svg>';
+const sayBtn=t=>`<button class="say" data-act="say" data-v="${esc(t)}" aria-label="Anhören: ${esc(t)}">${ICON}</button>`;
+
+/* ---------- Sprachausgabe des Geräts ---------- */
+const synth=window.speechSynthesis;let voices=[],held=null;
+const loadV=()=>{voices=synth?synth.getVoices():[];const w=$('#voice');if(w)w.innerHTML=voiceWarn()};
+const voice=l=>voices.find(v=>v.lang.replace('_','-').toLowerCase().startsWith(l));
+const voiceWarn=()=>!synth?'<div class="warn">Dieser Browser kann nicht vorlesen. Öffne die App in Chrome oder Safari.</div>':voices.length&&!voice('cs')?'<div class="warn">Auf diesem Gerät fehlt eine tschechische Stimme. Du kannst sie in den Handy-Einstellungen unter Sprachausgabe laden.</div>':'';
+if(synth){loadV();synth.addEventListener?.('voiceschanged',loadV)}
+const speak=(t,l='cs')=>new Promise(done=>{
+  if(!synth||(l==='cs'&&voices.length&&!voice('cs')))return done(false);
+  const u=held=new SpeechSynthesisUtterance(t);u.lang=l==='cs'?'cs-CZ':'de-DE';u.rate=l==='cs'?.85:1;
+  const v=voice(l);if(v)u.voice=v;
+  const end=setTimeout(()=>done(false),3000+t.length*180);
+  u.onend=u.onerror=()=>{clearTimeout(end);done(true)};synth.speak(u)});
+const say=t=>{synth?.cancel();speak(t)};
+const canHear=()=>!S.mute&&!!voice('cs');
+
+/* ---------- Strecke ---------- */
+const TRAM=`<svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Rote Prager Straßenbahn vor der Stadt">
+<circle cx="318" cy="62" r="30" fill="#fff" opacity=".75"/>
+<path fill="var(--far)" d="M-200 240V140h60l20-14 20 14h60v-22h16V96l8-22 8 22v22h22v-14h60v-20h10V66l7-24 7 24v18h12V66l7-24 7 24v18h10v26h50v-16l16-12 16 12v16h54V92h12V72q9-18 18 0v20h12v26h50l22-16 22 16h200v122z"/>
+<path fill="var(--near)" d="M-200 240v-78h70l24-18 24 18h64v-14h50v14h26l22-20 22 20h60v-20h44v20h40l24-18 24 18h56v-12h44v12h200v78z"/>
+<path fill="var(--road)" d="M-200 206h800v34h-800z"/><path stroke="#b9a5a2" stroke-width="2" d="M-200 218h800M-200 230h800"/>
+<path stroke="var(--road)" stroke-width="1.6" d="M-200 84h800"/><path fill="none" stroke="var(--road)" stroke-width="3" d="M182 112l22-14-20-13M170 85h32"/>
+<path fill="#1d1718" opacity=".35" d="M68 212h270l14 8H60z"/>
+<path fill="#c4161f" d="M84 112h232q16 0 20 16l10 50v24q0 8-8 8H66q-8 0-8-8v-68q0-22 26-22z"/>
+<path fill="#8f0d15" d="M58 188h288v14q0 8-8 8H66q-8 0-8-8z"/><path fill="#fff6e4" d="M58 170h287l2 10H58z"/>
+<path fill="#e8424a" d="M86 112h230q8 0 13 5H66q8-5 20-5z"/>
+<g fill="#263742"><rect x="70" y="126" width="34" height="36" rx="5"/><rect x="146" y="126" width="34" height="36" rx="5"/><rect x="186" y="126" width="34" height="36" rx="5"/><path d="M300 126h19q6 0 7 6l6 30h-32z"/></g>
+<g fill="#7fa3b3" opacity=".55"><path d="M74 158l16-28h9l-16 28zM150 158l16-28h9l-16 28zM190 158l16-28h9l-16 28zM305 158l12-28h5l-11 28z"/></g>
+<g fill="#263742" stroke="#fff6e4" stroke-width="2"><path d="M110 126h14v72h-14zM126 126h14v72h-14zM228 126h14v72h-14zM244 126h14v72h-14z"/></g><rect x="264" y="126" width="30" height="36" rx="5" fill="#263742"/>
+<rect x="150" y="98" width="68" height="14" rx="3" fill="#8f0d15"/><circle cx="338" cy="190" r="6" fill="#ffc935"/>
+<g fill="#1d1718"><circle cx="100" cy="210" r="11"/><circle cx="132" cy="210" r="11"/><circle cx="262" cy="210" r="11"/><circle cx="294" cy="210" r="11"/></g>
+<g fill="#a99"><circle cx="100" cy="210" r="4"/><circle cx="132" cy="210" r="4"/><circle cx="262" cy="210" r="4"/><circle cx="294" cy="210" r="4"/></g></svg>`;
+let tab='line',ses=null,hear=null;
+const nav=on=>{$('#nav').hidden=!on;$('#nav').style.display=on?'':'none';document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
+const show=(h,n=true)=>{app.innerHTML=h;app.scrollTop=0;nav(n)};
+const views={
+line(){show(`${TRAM}<div class="in"><div class="head"><div><h1>Česky cestou</h1><span class="soft">Lektion 1, etwa 5 Minuten je Halt</span></div><button data-act="mute" aria-pressed="${S.mute}">${S.mute?'Ton aus':'Ton an'}</button></div>
+<div id="voice">${voiceWarn()}</div><ol class="stops">${[...STOPS,TEST].map(s=>{const b=S.best[s.id];return`<li class="${b>=80?'done':''}"><button data-act="stop" data-v="${s.id}"><span><b lang="cs">${s.cz}</b><i>${s.de}</i></span><span class="pct">${b==null?'':b+' %'}</span></button></li>`}).join('')}</ol></div>`)},
+cards(){
+  const t=today(),due=ALL.filter(w=>S.box[w.cz]&&S.box[w.cz].d<=t),fresh=ALL.filter(w=>!S.box[w.cz]).slice(0,8);
+  const learned=ALL.filter(w=>S.box[w.cz]?.n>=3).length;
+  show(`<div class="in"><h2>Karteikarten</h2><p class="soft">Was du nicht wusstest, kommt morgen wieder. Was sitzt, kommt erst nach Tagen oder Wochen.</p>
+  <p class="big">${due.length+fresh.length}</p><p>Karten für jetzt: ${due.length} zum Wiederholen, ${fresh.length} neue.<br>${learned} von ${ALL.length} sitzen schon gut.</p>
+  ${due.length+fresh.length?'<button class="go" data-act="deck">Karten starten</button>':'<p><b>Für heute ist alles geschafft.</b></p>'}</div>`)},
+listen(){
+  show(`<div class="in"><h2>Hörmodus</h2><p class="soft">Du hörst Deutsch, dann kommt eine Pause zum Nachdenken, dann zweimal Tschechisch. Lass den Bildschirm an, sonst stoppt das Vorlesen.</p><div id="voice">${voiceWarn()}</div>
+  <div class="card" id="now" aria-live="off"><span>Bereit</span><small>Tippe auf Start</small></div>
+  <div class="ctl"><button data-act="prev">Zurück</button><button class="go" id="play" data-act="play">Start</button><button data-act="next">Weiter</button></div>
+  <label>Inhalt<select id="src"><option value="all">Ganze Lektion 1</option>${STOPS.map(s=>`<option value="${s.id}">${s.cz}: ${s.de}</option>`).join('')}</select></label>
+  <label>Pause zum Nachdenken<select id="pause"><option value="2">2 Sekunden</option><option value="4">4 Sekunden</option><option value="7">7 Sekunden</option></select></label></div>`);
+  $('#src').value=S.src;$('#pause').value=S.pause;hear={i:0,run:0,on:false,list:srcList()}}
+};
+const srcList=()=>S.src==='all'?ALL:STOPS.find(s=>s.id===S.src).words.map(w=>({cz:w[0],de:w[1]}));
+
+/* ---------- Haltestelle ---------- */
+const openStop=id=>{
+  if(id==='test')return start(TEST);
+  const s=STOPS.find(x=>x.id===id);
+  show(`<div class="in"><p><button data-act="tab" data-v="line">Zur Strecke</button></p><h2 lang="cs">${s.cz}</h2><p class="soft">${s.de}</p>
+  <button class="go" data-act="start" data-v="${id}">Üben</button><div class="note">${s.note}</div>
+  <ul class="words">${s.words.map(([c,d])=>`<li><div><b lang="cs">${c}</b><span class="soft">${d}</span></div>${sayBtn(c)}</li>`).join('')}</ul>
+  <button class="go" data-act="start" data-v="${id}">Üben</button></div>`)};
+const others=(s,w,k)=>mix(s.words.filter(x=>x[0]!==w[0]&&!/telefonní/.test(x[0]))).slice(0,2).map(x=>x[k]);
+const gen=(s,n)=>mix(s.words.filter(x=>!/telefonní/.test(x[0]))).slice(0,n).map((w,i)=>{
+  const k=i%3;
+  if(k===0&&canHear())return{t:'pick',hear:w[0],q:'Was hörst du?',a:w[1],o:others(s,w,1),say:w[0]};
+  if(k===1&&w[0].length<18)return{t:'type',q:w[1],a:w[0]};
+  return{t:'pick',q:w[1],a:w[0],o:others(s,w,0)}});
+const start=s=>{
+  const q=s===TEST?mix(STOPS.flatMap(x=>[...mix(x.ex).slice(0,2),...gen(x,1)])):mix([...mix(s.ex).slice(0,6),...gen(s,5)]);
+  ses={s,q,i:0,ok:0,n:q.length,first:true};ask()};
+const full=e=>e.say||(e.t==='gap'?e.q.replace('___',e.a):e.a);
+const ask=()=>{
+  if(ses.i>=ses.q.length)return finish();
+  const e=ses.e=ses.q[ses.i];ses.locked=false;ses.built=[];
+  let b='';
+  if(e.t==='pick'||e.t==='gap'){ses.opts=mix([e.a,...e.o]);b=`<div class="opts">${ses.opts.map((o,i)=>`<button data-act="opt" data-v="${i}">${esc(o)}</button>`).join('')}</div>`}
+  if(e.t==='order'){ses.chips=mix(e.a.replace(/[.?!]$/,'').split(' '));b='<div class="chips ans" id="ans"></div><div class="chips" id="pool"></div><button class="go" data-act="check" id="check">Prüfen</button>'}
+  if(e.t==='type')b=`<input id="typed" lang="cs" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Auf Tschechisch" placeholder="Auf Tschechisch"><div class="keys">${[...'áčďéěíňóřšťúůýž'].map(c=>`<button data-act="key" data-v="${c}">${c}</button>`).join('')}</div><button class="go" data-act="check" id="check">Prüfen</button>`;
+  const lead={pick:e.hear?'Hör genau hin':'Was passt?',gap:'Füll die Lücke',order:'Bau den Satz',type:'Schreib auf Tschechisch'}[e.t];
+  show(`<div class="in"><div class="bar"><button data-act="quit">Beenden</button><div role="progressbar" aria-valuemin="0" aria-valuemax="${ses.q.length}" aria-valuenow="${ses.i}" aria-label="Fortschritt"><span style="width:${ses.i/ses.q.length*100}%"></span></div></div>
+  <span class="soft">${e.again?'Noch einmal: ':''}${lead}</span><div class="q">${esc(e.t==='order'?e.de:e.q).replace('___','<span aria-label="Lücke">____</span>')}</div>${e.t==='gap'?`<span class="soft">${e.de}</span>`:''}${e.hear?`<p>${sayBtn(e.hear)}</p>`:''}${b}<div id="fb" aria-live="polite"></div></div>`,false);
+  if(e.t==='order')drawChips();if(e.hear)say(e.hear)};
+const drawChips=()=>{
+  $('#ans').innerHTML=ses.built.map(i=>`<button data-act="unchip" data-v="${i}">${ses.chips[i]}</button>`).join('');
+  $('#pool').innerHTML=ses.chips.map((c,i)=>ses.built.includes(i)?'':`<button data-act="chip" data-v="${i}">${c}</button>`).join('')};
+const judge=(ok,hint='')=>{
+  const e=ses.e;ses.locked=true;$('#check')?.remove();
+  if(ok&&!e.again)ses.ok++;
+  if(!ok&&ses.s!==TEST&&!e.again)ses.q.push({...e,again:true});
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><p><b>${ok?'Richtig!':'Noch nicht.'}</b> ${hint}<br><span lang="cs">${esc(full(e))}</span>${e.say?`: ${esc(e.a)}`:''}</p><button class="go" id="on" data-act="on">Weiter</button></div>`;
+  if(!S.mute)say(full(e));$('#on').focus({preventScroll:true});$('#fb').scrollIntoView({block:'end'})};
+const finish=()=>{
+  const p=Math.round(ses.ok/ses.n*100),s=ses.s;S.best[s.id]=Math.max(p,S.best[s.id]||0);save();
+  const nx=s===TEST?null:STOPS[STOPS.indexOf(s)+1]||TEST;
+  show(`<div class="in"><h2>${p>=80?'Výborně! Halt geschafft.':'Dobrý začátek!'}</h2><p class="big">${p} %</p><p>${ses.ok} von ${ses.n} beim ersten Versuch richtig.${p<80?' Ab 80 % gilt der Halt als geschafft.':''}</p>
+  <p>${nx?`<button class="go" data-act="stop" data-v="${nx.id}">Nächster Halt: ${nx.cz}</button>`:''}</p><div class="two"><button data-act="start" data-v="${s.id}">Noch einmal</button><button data-act="tab" data-v="line">Zur Strecke</button></div></div>`,false)};
+
+/* ---------- Karten ---------- */
+const DAYS=[1,1,3,7,14,30];let deck=null;
+const deal=()=>{const t=today();deck={q:[...mix(ALL.filter(w=>S.box[w.cz]&&S.box[w.cz].d<=t)),...ALL.filter(w=>!S.box[w.cz]).slice(0,8)],i:0};card(false)};
+const card=open=>{
+  const w=deck.q[deck.i];if(!w)return views.cards();
+  show(`<div class="in"><div class="bar"><button data-act="tab" data-v="cards">Beenden</button><div><span style="width:${deck.i/deck.q.length*100}%"></span></div></div>
+  ${open?`<div class="card"><small>${w.de}</small><span class="cz" lang="cs">${w.cz}</span>${sayBtn(w.cz)}</div><div class="two"><button data-act="grade" data-v="0">Nochmal</button><button class="go" data-act="grade" data-v="1">Gewusst</button></div>`
+  :`<button class="card" data-act="flip"><span>${w.de}</span><small>Sag es auf Tschechisch, dann tippe</small></button>`}</div>`,false);
+  if(open&&!S.mute)say(w.cz)};
+
+/* ---------- Hörmodus ---------- */
+let lock=null;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const face=(a,b='')=>{const n=$('#now');if(n)n.innerHTML=`<span>${a}</span><span class="cz" lang="cs">${b}</span><small>${hear.i+1} von ${hear.list.length}</small>`};
+const halt=()=>{if(hear){hear.run++;hear.on=false}synth?.cancel();lock?.release?.().catch(()=>{});lock=null;const p=$('#play');if(p)p.textContent='Start'};
+const play=async()=>{
+  const h=hear,r=++h.run;h.on=true;$('#play').textContent='Pause';synth?.cancel();
+  navigator.wakeLock?.request('screen').then(l=>{if(h.run===r&&h.on)lock=l;else l.release()}).catch(()=>{});
+  const live=()=>h===hear&&h.run===r;
+  while(live()){
+    const w=h.list[h.i];face(w.de);await speak(w.de.replace(/^\d+, /,''),'de');if(!live())return;
+    await wait(S.pause*1000);if(!live())return;
+    face(w.de,w.cz);await speak(w.cz);if(!live())return;
+    await wait(1100);if(!live())return;await speak(w.cz);if(!live())return;
+    await wait(1300);if(!live())return;h.i=(h.i+1)%h.list.length}};
+const step=d=>{const on=hear.on;halt();hear.i=(hear.i+d+hear.list.length)%hear.list.length;if(on)play();else face(hear.list[hear.i].de)};
+
+/* ---------- Bedienung ---------- */
+const acts={
+tab(v){halt();ses=null;tab=v;views[v]()},stop:v=>openStop(v),start:v=>start(v==='test'?TEST:STOPS.find(s=>s.id===v)),say,
+mute(){S.mute=!S.mute;synth?.cancel();save();views.line()},quit(){synth?.cancel();ses=null;views.line()},
+opt(v,b){if(ses.locked)return;const ok=ses.opts[v]===ses.e.a;document.querySelectorAll('.opts button').forEach((x,i)=>{if(ses.opts[i]===ses.e.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');judge(ok)},
+chip(v){if(!ses.locked){ses.built.push(+v);drawChips()}},unchip(v){if(!ses.locked){ses.built=ses.built.filter(i=>i!==+v);drawChips()}},
+key(v){const t=$('#typed');if(ses.locked)return;const a=t.selectionStart,z=t.selectionEnd;t.value=t.value.slice(0,a)+v+t.value.slice(z);t.focus();t.setSelectionRange(a+1,a+1)},
+check(){if(ses.locked)return;const e=ses.e;
+  if(e.t==='order')return judge(norm(ses.built.map(i=>ses.chips[i]).join(' '))===norm(e.a));
+  const t=$('#typed').value;if(!t.trim())return $('#typed').focus();
+  const exact=norm(t)===norm(e.a),near=bare(t)===bare(e.a);$('#typed').readOnly=true;judge(near,near&&!exact?'Achte noch auf Häkchen und Striche.':'')},
+on(){ses.i++;ask()},deck:deal,flip:()=>card(true),
+grade(v){const w=deck.q[deck.i],n=+v?Math.min((S.box[w.cz]?.n||0)+1,5):0;S.box[w.cz]={n,d:today()+DAYS[n]};save();deck.i++;card(false)},
+play(){hear.on?halt():play()},prev:()=>step(-1),next:()=>step(1)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act](b.dataset.v,b)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='typed'){e.preventDefault();acts.check()}});
+document.addEventListener('change',e=>{
+  if(e.target.id==='pause'){S.pause=+e.target.value;save()}
+  if(e.target.id==='src'){S.src=e.target.value;save();halt();hear.i=0;hear.list=srcList();face(hear.list[0].de)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&hear?.on)halt()});
+views.line();
+if('serviceWorker' in navigator&&self===top)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
