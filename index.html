@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Česky cestou</title>
-<meta name="claude:search" content="Tschechisch-Lern-App fürs Handy für deutschsprachige Anfänger. Lektion 1 als Straßenbahnlinie mit sechs Haltestellen: Begrüßen, Vorstellen, být, dělat, Zahlen 0 bis 10 und Test. Mit Übungen, Karteikarten mit Wiederholung und zuschaltbarem Hörmodus. Vokabeltrainer, Sprachkurs, rote Prager Tram.">
+<meta name="claude:search" content="Tschechisch-Lern-App fürs Handy für deutschsprachige Anfänger. Sieben Lektionen als Straßenbahnlinien mit Haltestellen: Kennenlernen, Stadt, Restaurant, Familie, Zeit, Vergangenheit, Reisen und Wetter, je mit Test. Mit Übungen, Karteikarten mit Wiederholung und zuschaltbarem Hörmodus. Vokabeltrainer, Sprachkurs, rote Prager Tram.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b5121b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -48,6 +48,7 @@ nav button[aria-current=page]{color:var(--redink);border-top-color:var(--red)}
 .note{background:var(--panel);border-radius:16px;padding:16px;margin:14px 0 20px}.note p:last-child{margin:0}
 .conj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin:0 0 12px}
 .conj div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+.less{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}.less button{padding:0;font-weight:800;font-size:18px}.less .done{box-shadow:inset 0 -5px var(--sun)}.less [aria-pressed=true]{background:var(--red);color:#fff}
 .words{list-style:none;padding:0;margin:0 0 20px}
 .words li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
 .words div{flex:1}.words b{display:block;font-size:18px;line-height:1.3}
@@ -79,64 +80,20 @@ label{display:block;font-weight:650;margin-bottom:14px}select{display:block;widt
 <nav id="nav" aria-label="Bereiche">
 <button data-act="tab" data-v="line">Strecke</button><button data-act="tab" data-v="cards">Karten</button><button data-act="tab" data-v="listen">Hören</button>
 </nav>
+<script src="lektionen.js"></script>
 <script>
 {
-/* ---------- Inhalte Lektion 1: eigene Texte ----------
-   words: [Tschechisch, Deutsch]
-   ex: gap = Lücke, pick = Auswahl, order = Satz bauen; o = falsche Antworten, say = wird vorgelesen */
-const STOPS=[
-{id:'pozdravy',cz:'Pozdravy',de:'Begrüßen und bedanken',
-note:'<p><b>Dobrý den</b> passt bei allen, die du siezt. <b>Ahoj</b> sagst du nur zu Leuten, die du duzt, zur Begrüßung und zum Abschied. Ebenso locker ist <b>čau</b>.</p><p>Betont wird im Tschechischen immer die erste Silbe. Ein Strich wie in <b>á</b> macht den Vokal lang, nicht betont.</p>',
-words:[['Dobrý den','Guten Tag'],['Dobré ráno','Guten Morgen'],['Dobrý večer','Guten Abend'],['Dobrou noc','Gute Nacht'],['Na shledanou','Auf Wiedersehen'],['Ahoj','Hallo (per Du)'],['Děkuju','Danke'],['Prosím','Bitte'],['Promiňte','Entschuldigen Sie'],['Ano','Ja'],['Ne','Nein']],
-ex:[{t:'pick',q:'Du betrittst eine Bäckerei in Prag. Was sagst du?',a:'Dobrý den',o:['Dobrou noc','Ahoj']},
-{t:'pick',q:'Du gehst nach dem Einkauf aus dem Laden.',a:'Na shledanou',o:['Dobré ráno','Promiňte']},
-{t:'pick',q:'Dein guter Freund Petr steht vor der Tür.',a:'Ahoj',o:['Na shledanou','Dobrou noc']},
-{t:'gap',q:'___ noc!',de:'Gute Nacht!',a:'Dobrou',o:['Dobrý','Dobré']},
-{t:'gap',q:'___ ráno!',de:'Guten Morgen!',a:'Dobré',o:['Dobrý','Dobrou']},
-{t:'gap',q:'___ večer!',de:'Guten Abend!',a:'Dobrý',o:['Dobré','Dobrou']}]},
-{id:'predstaveni',cz:'Kdo jsi?',de:'Sich vorstellen, du und Sie',
-note:'<p><b>ty</b> heißt du, <b>vy</b> heißt Sie (und auch ihr). Am Verb hörst du den Unterschied: jmenuj<b>eš</b> per Du, jmenuj<b>ete</b> per Sie.</p><p>Das kleine <b>se</b> steht fast immer an zweiter Stelle: Jak <b>se</b> máš? Jmenuju <b>se</b> Jan.</p>',
-words:[['Jak se jmenuješ?','Wie heißt du?'],['Jak se jmenujete?','Wie heißen Sie?'],['Jmenuju se Jan.','Ich heiße Jan.'],['Odkud jsi?','Woher kommst du?'],['Odkud jste?','Woher kommen Sie?'],['Jsem z Německa.','Ich komme aus Deutschland.'],['Těší mě.','Freut mich.'],['Jak se máš?','Wie geht es dir?'],['Jak se máte?','Wie geht es Ihnen?'],['Mám se dobře.','Mir geht es gut.'],['A ty?','Und du?'],['A vy?','Und Sie?']],
-ex:[{t:'pick',q:'Du fragst deine neue Nachbarin höflich nach dem Namen.',a:'Jak se jmenujete?',o:['Jak se jmenuješ?','Jak se máte?']},
-{t:'pick',q:'Jemand sagt: „Těší mě.“ Was bedeutet das?',a:'Freut mich.',o:['Mir geht es gut.','Und du?'],say:'Těší mě.'},
-{t:'gap',q:'Mám se dobře. A ___?',de:'Mir geht es gut. Und Ihnen?',a:'vy',o:['ty','se']},
-{t:'gap',q:'Jmenuju ___ Jan.',de:'Ich heiße Jan.',a:'se',o:['je','z']},
-{t:'order',de:'Wie heißen Sie?',a:'Jak se jmenujete?'},
-{t:'order',de:'Ich komme aus Deutschland.',a:'Jsem z Německa.'}]},
-{id:'byt',cz:'Být',de:'Das Verb „sein“',
-note:'<div class="conj"><div>já <b>jsem</b></div><div>my <b>jsme</b></div><div>ty <b>jsi</b></div><div>vy <b>jste</b></div><div>on, ona <b>je</b></div><div>oni <b>jsou</b></div></div><p>Die Pronomen lässt man meist weg: <b>Jsem doma</b> reicht.</p><p>Verneinen geht mit <b>ne-</b>: nejsem, nejsi, nejsme, nejste, nejsou. Ausnahme: <b>je</b> wird zu <b>není</b>.</p>',
-words:[['Jsem doma.','Ich bin zu Hause.'],['Jsi učitel?','Bist du Lehrer?'],['Je tady Petr?','Ist Petr hier?'],['Jsme v Praze.','Wir sind in Prag.'],['Jste z Česka?','Sind Sie aus Tschechien?'],['Eva a Petr jsou tady.','Eva und Petr sind hier.'],['Nejsem z Prahy.','Ich bin nicht aus Prag.'],['Petr není doma.','Petr ist nicht zu Hause.']],
-ex:[{t:'gap',q:'Já ___ z Německa.',de:'Ich bin aus Deutschland.',a:'jsem',o:['jsi','jsou']},
-{t:'gap',q:'Ty ___ doma?',de:'Bist du zu Hause?',a:'jsi',o:['jste','je']},
-{t:'gap',q:'Eva ___ učitelka.',de:'Eva ist Lehrerin.',a:'je',o:['jsou','jsem']},
-{t:'gap',q:'My ___ v Praze.',de:'Wir sind in Prag.',a:'jsme',o:['jste','jsem']},
-{t:'gap',q:'Oni ___ tady.',de:'Sie (mehrere) sind hier.',a:'jsou',o:['jste','je']},
-{t:'gap',q:'Petr ___ doma.',de:'Petr ist nicht zu Hause.',a:'není',o:['nejsem','nejsou']},
-{t:'order',de:'Eva und Petr sind hier.',a:'Eva a Petr jsou tady.'}]},
-{id:'delat',cz:'Dělat',de:'Das Verb „machen“',
-note:'<div class="conj"><div>já <b>dělám</b></div><div>my <b>děláme</b></div><div>ty <b>děláš</b></div><div>vy <b>děláte</b></div><div>on, ona <b>dělá</b></div><div>oni <b>dělají</b></div></div><p>Viele Verben auf <b>-at</b> gehen genauso. Auch <b>mít</b> (haben) hat diese Endungen: mám, máš, má.</p><p><b>Nic nedělám</b> heißt wörtlich „Nichts nicht-mache ich“. Im Tschechischen wird doppelt verneint.</p>',
-words:[['Co děláš?','Was machst du?'],['Co děláte?','Was machen Sie?'],['Co dělá Eva?','Was macht Eva?'],['Dělám kávu.','Ich mache Kaffee.'],['Děláme večeři.','Wir machen Abendessen.'],['Děti dělají úkoly.','Die Kinder machen Hausaufgaben.'],['Nic nedělám.','Ich mache nichts.']],
-ex:[{t:'gap',q:'Já ___ kávu.',de:'Ich mache Kaffee.',a:'dělám',o:['děláš','dělá']},
-{t:'gap',q:'Co ___ ty?',de:'Was machst du?',a:'děláš',o:['děláte','dělám']},
-{t:'gap',q:'Co ___ Eva?',de:'Was macht Eva?',a:'dělá',o:['dělají','děláš']},
-{t:'gap',q:'My ___ večeři.',de:'Wir machen Abendessen.',a:'děláme',o:['děláte','dělám']},
-{t:'gap',q:'Děti ___ úkoly.',de:'Die Kinder machen Hausaufgaben.',a:'dělají',o:['dělá','děláme']},
-{t:'gap',q:'Nic ___.',de:'Ich mache nichts.',a:'nedělám',o:['dělám','nejsem']},
-{t:'order',de:'Die Kinder machen Hausaufgaben.',a:'Děti dělají úkoly.'}]},
-{id:'cisla',cz:'Čísla 0–10',de:'Zahlen und Telefonnummer',
-note:'<p>Beim Sprechen hörst du bei <b>sedm</b> und <b>osm</b> meist ein kleines u: „sedum“, „osum“.</p><p>Eins und zwei richten sich nach dem Wort dahinter: <b>jeden</b> čaj, <b>jedna</b> káva, <b>jedno</b> pivo; <b>dva</b> čaje, <b>dvě</b> kávy, <b>dvě</b> piva.</p>',
-words:[['nula','0, null'],['jedna','1, eins'],['dva','2, zwei'],['tři','3, drei'],['čtyři','4, vier'],['pět','5, fünf'],['šest','6, sechs'],['sedm','7, sieben'],['osm','8, acht'],['devět','9, neun'],['deset','10, zehn'],['Jaké je vaše telefonní číslo?','Wie ist Ihre Telefonnummer?']],
-ex:[{t:'pick',q:'dva + tři = ?',a:'pět',o:['šest','čtyři']},{t:'pick',q:'deset − jedna = ?',a:'devět',o:['deset','sedm']},
-{t:'pick',q:'čtyři + čtyři = ?',a:'osm',o:['sedm','šest']},{t:'pick',q:'sedm − sedm = ?',a:'nula',o:['jedna','dva']},
-{t:'gap',q:'___ pivo, prosím.',de:'Ein Bier, bitte.',a:'Jedno',o:['Jedna','Jeden']},
-{t:'gap',q:'___ kávy, prosím.',de:'Zwei Kaffee, bitte.',a:'Dvě',o:['Dva','Jedna']}]}
-];
-const TEST={id:'test',cz:'Konečná',de:'Endstation: Test zu Lektion 1'};
-const ALL=STOPS.flatMap(s=>s.words.map(w=>({cz:w[0],de:w[1]})));
+/* ---------- Inhalte aus lektionen.js ---------- */
+const STOPS=LEKTIONEN.flatMap(l=>l.stops);
+const TESTS=LEKTIONEN.map(l=>({id:l.n===1?'test':'test'+l.n,cz:'Konečná',de:`Endstation: Test zu Lektion ${l.n}`,test:true,L:l}));
+const byId=id=>STOPS.find(s=>s.id===id)||TESTS.find(t=>t.id===id);
+const wordsOf=stops=>stops.flatMap(s=>s.words.map(w=>({cz:w[0],de:w[1]})));
+const ALL=wordsOf(STOPS);
+const lek=()=>LEKTIONEN.find(l=>l.n===S.lesson)||LEKTIONEN[0];
 
 /* ---------- Speicher ---------- */
 const KEY='cesky-cestou-v1';
-let S={best:{},box:{},sound:false,pause:4,src:'all'};
+let S={best:{},box:{},sound:false,lesson:1,pause:4,src:'all'};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
@@ -145,8 +102,8 @@ const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d
 const $=q=>document.querySelector(q),app=$('#app');
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const norm=s=>s.normalize('NFC').toLowerCase().replace(/[.,!?„“"]/g,'').replace(/\s+/g,' ').trim().replace(/jmenuji/g,'jmenuju').replace(/děkuji/g,'děkuju');
-const bare=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/dekuji/g,'dekuju');
+const norm=s=>s.normalize('NFC').toLowerCase().replace(/[.,!?„“"]/g,'').replace(/\s+/g,' ').trim().replace(/uji\b/g,'uju');
+const bare=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.2a8.5 8.5 0 0 1 0 11.6"/></svg>';
 const sayBtn=t=>`<button class="say" data-act="say" data-v="${esc(t)}" aria-label="Anhören: ${esc(t)}">${ICON}</button>`;
 
@@ -185,29 +142,29 @@ const TRAM=`<svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYM
 let tab='line',ses=null,hear=null;
 const nav=on=>{document.body.classList.toggle('quiet',!S.sound);$('#nav').hidden=!on;$('#nav').style.display=on?'':'none';document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
 const show=(h,n=true)=>{app.innerHTML=h;app.scrollTop=0;nav(n)};
+const newCards=()=>wordsOf(lek().stops).filter(w=>!S.box[w.cz]).slice(0,8);
 const views={
-line(){show(`${TRAM}<div class="in"><div class="head"><div><h1>Česky cestou</h1><span class="soft">Lektion 1, etwa 5 Minuten je Halt</span></div><button data-act="mute" aria-pressed="${S.sound}">${S.sound?'Ton an':'Ton aus'}</button></div>
-<div id="voice">${voiceWarn()}</div><ol class="stops">${[...STOPS,TEST].map(s=>{const b=S.best[s.id];return`<li class="${b>=80?'done':''}"><button data-act="stop" data-v="${s.id}"><span><b lang="cs">${s.cz}</b><i>${s.de}</i></span><span class="pct">${b==null?'':b+' %'}</span></button></li>`}).join('')}</ol></div>`)},
+line(){show(`${TRAM}<div class="in"><div class="head"><div><h1>Česky cestou</h1><span class="soft">Lektion ${lek().n}: ${lek().de}</span></div><button data-act="mute" aria-pressed="${S.sound}">${S.sound?'Ton an':'Ton aus'}</button></div>
+<div class="less" role="group" aria-label="Lektion wählen">${LEKTIONEN.map((l,i)=>`<button data-act="lesson" data-v="${l.n}" class="${S.best[TESTS[i].id]>=80?'done':''}" aria-label="Lektion ${l.n}: ${l.de}" aria-pressed="${l===lek()}">${l.n}</button>`).join('')}</div><div id="voice">${voiceWarn()}</div><ol class="stops">${[...lek().stops,TESTS[LEKTIONEN.indexOf(lek())]].map(s=>{const b=S.best[s.id];return`<li class="${b>=80?'done':''}"><button data-act="stop" data-v="${s.id}"><span><b lang="cs">${s.cz}</b><i>${s.de}</i></span><span class="pct">${b==null?'':b+' %'}</span></button></li>`}).join('')}</ol></div>`)},
 cards(){
-  const t=today(),due=ALL.filter(w=>S.box[w.cz]&&S.box[w.cz].d<=t),fresh=ALL.filter(w=>!S.box[w.cz]).slice(0,8);
+  const t=today(),due=ALL.filter(w=>S.box[w.cz]&&S.box[w.cz].d<=t),fresh=newCards();
   const learned=ALL.filter(w=>S.box[w.cz]?.n>=3).length;
   show(`<div class="in"><h2>Karteikarten</h2><p class="soft">Was du nicht wusstest, kommt morgen wieder. Was sitzt, kommt erst nach Tagen oder Wochen.</p>
-  <p class="big">${due.length+fresh.length}</p><p>Karten für jetzt: ${due.length} zum Wiederholen, ${fresh.length} neue.<br>${learned} von ${ALL.length} sitzen schon gut.</p>
-  ${due.length+fresh.length?'<button class="go" data-act="deck">Karten starten</button>':'<p><b>Für heute ist alles geschafft.</b></p>'}</div>`)},
+  <p class="big">${due.length+fresh.length}</p><p>Karten für jetzt: ${due.length} zum Wiederholen, ${fresh.length} neue aus Lektion ${lek().n}.<br>${learned} von ${ALL.length} sitzen schon gut.</p>
+  ${due.length+fresh.length?'<button class="go" data-act="deck">Karten starten</button>':'<p><b>Hier ist gerade alles geschafft.</b> Neue Karten bekommst du, wenn du unter Strecke eine andere Lektion wählst.</p>'}</div>`)},
 listen(){
   show(`<div class="in"><h2>Hörmodus</h2><p class="soft">Du hörst Deutsch, dann kommt eine Pause zum Nachdenken, dann zweimal Tschechisch. Lass den Bildschirm an, sonst stoppt das Vorlesen.</p><div id="voice">${voiceWarn()}</div>
   <div class="card" id="now" aria-live="off"><span>Bereit</span><small>Tippe auf Start</small></div>
   <div class="ctl"><button data-act="prev">Zurück</button><button class="go" id="play" data-act="play">Start</button><button data-act="next">Weiter</button></div>
-  <label>Inhalt<select id="src"><option value="all">Ganze Lektion 1</option>${STOPS.map(s=>`<option value="${s.id}">${s.cz}: ${s.de}</option>`).join('')}</select></label>
+  <label>Inhalt<select id="src"><option value="all">Ganze Lektion ${lek().n}</option>${lek().stops.map(s=>`<option value="${s.id}">${s.cz}: ${s.de}</option>`).join('')}</select></label>
   <label>Pause zum Nachdenken<select id="pause"><option value="2">2 Sekunden</option><option value="4">4 Sekunden</option><option value="7">7 Sekunden</option></select></label></div>`);
   $('#src').value=S.src;$('#pause').value=S.pause;hear={i:0,run:0,on:false,list:srcList()}}
 };
-const srcList=()=>S.src==='all'?ALL:STOPS.find(s=>s.id===S.src).words.map(w=>({cz:w[0],de:w[1]}));
+const srcList=()=>wordsOf(S.src==='all'?lek().stops:[byId(S.src)]);
 
 /* ---------- Haltestelle ---------- */
 const openStop=id=>{
-  if(id==='test')return start(TEST);
-  const s=STOPS.find(x=>x.id===id);
+  const s=byId(id);if(s.test)return start(s);
   show(`<div class="in"><p><button data-act="tab" data-v="line">Zur Strecke</button></p><h2 lang="cs">${s.cz}</h2><p class="soft">${s.de}</p>
   <button class="go" data-act="start" data-v="${id}">Üben</button><div class="note">${s.note}</div>
   <ul class="words">${s.words.map(([c,d])=>`<li><div><b lang="cs">${c}</b><span class="soft">${d}</span></div>${sayBtn(c)}</li>`).join('')}</ul>
@@ -220,7 +177,7 @@ const gen=(s,n)=>mix(s.words.filter(x=>!/telefonní/.test(x[0]))).slice(0,n).map
   if(k===1&&w[0].length<18)return{t:'type',q:w[1],a:w[0]};
   return{t:'pick',q:w[1],a:w[0],o:others(s,w,0)}});
 const start=s=>{
-  const q=s===TEST?mix(STOPS.flatMap(x=>[...mix(x.ex).slice(0,2),...gen(x,1)])):mix([...mix(s.ex).slice(0,6),...gen(s,5)]);
+  const q=s.test?mix(s.L.stops.flatMap(x=>[...mix(x.ex).slice(0,2),...gen(x,1)])).slice(0,15):mix([...mix(s.ex).slice(0,6),...gen(s,5)]);
   ses={s,q,i:0,ok:0,n:q.length,first:true};ask()};
 const full=e=>e.say||(e.t==='gap'?e.q.replace('___',e.a):e.a);
 const ask=()=>{
@@ -240,18 +197,19 @@ const drawChips=()=>{
 const judge=(ok,hint='')=>{
   const e=ses.e;ses.locked=true;$('#check')?.remove();
   if(ok&&!e.again)ses.ok++;
-  if(!ok&&ses.s!==TEST&&!e.again)ses.q.push({...e,again:true});
+  if(!ok&&!ses.s.test&&!e.again)ses.q.push({...e,again:true});
   $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><p><b>${ok?'Richtig!':'Noch nicht.'}</b> ${hint}<br><span lang="cs">${esc(full(e))}</span>${e.say?`: ${esc(e.a)}`:''}</p><button class="go" id="on" data-act="on">Weiter</button></div>`;
   if(S.sound)say(full(e));$('#on').focus({preventScroll:true});$('#fb').scrollIntoView({block:'end'})};
 const finish=()=>{
   const p=Math.round(ses.ok/ses.n*100),s=ses.s;S.best[s.id]=Math.max(p,S.best[s.id]||0);save();
-  const nx=s===TEST?null:STOPS[STOPS.indexOf(s)+1]||TEST;
+  const L=LEKTIONEN.find(l=>l===s.L||l.stops.includes(s)),up=s.test&&LEKTIONEN[LEKTIONEN.indexOf(L)+1];
+  const nx=s.test?null:L.stops[L.stops.indexOf(s)+1]||TESTS[LEKTIONEN.indexOf(L)];
   show(`<div class="in"><h2>${p>=80?'Výborně! Halt geschafft.':'Dobrý začátek!'}</h2><p class="big">${p} %</p><p>${ses.ok} von ${ses.n} beim ersten Versuch richtig.${p<80?' Ab 80 % gilt der Halt als geschafft.':''}</p>
-  <p>${nx?`<button class="go" data-act="stop" data-v="${nx.id}">Nächster Halt: ${nx.cz}</button>`:''}</p><div class="two"><button data-act="start" data-v="${s.id}">Noch einmal</button><button data-act="tab" data-v="line">Zur Strecke</button></div></div>`,false)};
+  <p>${nx?`<button class="go" data-act="stop" data-v="${nx.id}">Nächster Halt: ${nx.cz}</button>`:up?`<button class="go" data-act="lesson" data-v="${up.n}">Weiter mit Lektion ${up.n}: ${up.de}</button>`:''}</p><div class="two"><button data-act="start" data-v="${s.id}">Noch einmal</button><button data-act="tab" data-v="line">Zur Strecke</button></div></div>`,false)};
 
 /* ---------- Karten ---------- */
 const DAYS=[1,1,3,7,14,30];let deck=null;
-const deal=()=>{const t=today();deck={q:[...mix(ALL.filter(w=>S.box[w.cz]&&S.box[w.cz].d<=t)),...ALL.filter(w=>!S.box[w.cz]).slice(0,8)],i:0};card(false)};
+const deal=()=>{const t=today();deck={q:[...mix(ALL.filter(w=>S.box[w.cz]&&S.box[w.cz].d<=t)),...newCards()],i:0};card(false)};
 const card=open=>{
   const w=deck.q[deck.i];if(!w)return views.cards();
   show(`<div class="in"><div class="bar"><button data-act="tab" data-v="cards">Beenden</button><div><span style="width:${deck.i/deck.q.length*100}%"></span></div></div>
@@ -278,7 +236,7 @@ const step=d=>{const on=hear.on;halt();hear.i=(hear.i+d+hear.list.length)%hear.l
 
 /* ---------- Bedienung ---------- */
 const acts={
-tab(v){halt();ses=null;tab=v;views[v]()},stop:v=>openStop(v),start:v=>start(v==='test'?TEST:STOPS.find(s=>s.id===v)),say,
+tab(v){halt();ses=null;tab=v;views[v]()},stop:v=>openStop(v),start:v=>start(byId(v)),lesson(v){S.lesson=+v;S.src='all';save();ses=null;views.line()},say,
 mute(){S.sound=!S.sound;synth?.cancel();save();views.line()},quit(){synth?.cancel();ses=null;views.line()},
 opt(v,b){if(ses.locked)return;const ok=ses.opts[v]===ses.e.a;document.querySelectorAll('.opts button').forEach((x,i)=>{if(ses.opts[i]===ses.e.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');judge(ok)},
 chip(v){if(!ses.locked){ses.built.push(+v);drawChips()}},unchip(v){if(!ses.locked){ses.built=ses.built.filter(i=>i!==+v);drawChips()}},
