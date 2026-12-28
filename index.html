@@ -109,7 +109,7 @@ const ALL=wordsOf(STOPS);
 const lekN=n=>LEKTIONEN.find(l=>l.n===n);
 const lek=()=>LEKTIONEN.find(l=>l.n===S.lesson)||LEKTIONEN[0];
 
-const VERSION='2.3';
+const VERSION='2.4';
 /* ---------- Speicher ---------- */
 const KEY='cesky-cestou-v1';
 let S={best:{},box:{},sound:false,lesson:1,pause:4,src:'all',reach:0,tick:0,last:'',kind:'A',max:20,day:{d:0,n:0,c:0,ok:0},name:'',born:0,saved:0,ses:null,ts:0};
@@ -246,6 +246,37 @@ const ask=()=>{
 const drawChips=()=>{
   $('#ans').innerHTML=ses.built.map(i=>`<button data-act="unchip" data-v="${i}">${ses.chips[i]}</button>`).join('');
   $('#pool').innerHTML=ses.chips.map((c,i)=>ses.built.includes(i)?'':`<button data-act="chip" data-v="${i}">${c}</button>`).join('')};
+/* Persönliche Fürwörter sind erlaubt, aber nicht nötig. Mit Fürwort rücken jsem, se, si, bych an die zweite Stelle: Dám si čaj, Já si dám čaj. */
+const persons=e=>{
+  if(e.verb)return e.q.split(' (')[0].split(', ');
+  const de=e.q.toLowerCase(),cz=norm(e.a).split(' '),has=x=>cz.some(w=>x.test(w)),w=x=>new RegExp('(^|[ ,])'+x+'($|[ ,.?!])').test(de),p=[];
+  if(w('ich')&&has(/^bych$|^(ne)?chci$|.[mu]$/))p.push('já');
+  if(w('du')&&has(/^(ne)?jsi$|^ses$|š$/))p.push('ty');
+  if(w('wir')&&has(/me$/))p.push('my');
+  if(w('sie')&&/\?/.test(e.q)&&has(/te$/))p.push('vy');
+  return p};
+const withPron=(a,p)=>{
+  const w=norm(a).split(' '),ask=/^(kde|kdy|co|jak|odkud|kolik)$/.test(w[0])?[w.shift()]:[],k=x=>/^(jsem|jsi|jsme|jste|ses|se|si|bych)$/.test(x);
+  const cl=w.filter((x,i)=>(i||ask.length)&&k(x)&&!(ask.length&&w.length===1)),rest=w.filter(x=>!cl.includes(x));
+  const out=ask.length?[[...ask,...cl,p,...rest]]:[[p,...cl,...rest]];
+  /* vám und to dürfen vor oder hinter dem Verb stehen */
+  const o=rest.findIndex((x,i)=>i===1&&/^(vám|to)$/.test(x));
+  if(o>0&&!ask.length)out.unshift([p,...cl,rest[1],rest[0],...rest.slice(2)]);
+  return out.map(x=>x.join(' '))};
+const rate=(t,e)=>{
+  const base=[e.a,...(e.alt||[]),...(STELLUNG[e.a]||[])];
+  if(/^Je to /.test(e.a)&&!/\?/.test(e.a))base.push(e.a.replace('Je to','To je'));
+  if(/^\S+l (jsem|bych)/.test(e.a))base.push(e.a.replace('l ','la '));
+  const ps=persons(e),pron=base.flatMap(a=>ps.flatMap(p=>withPron(a,p))),eq=(f,l)=>l.some(a=>f(t)===f(a));
+  const mark='Achte noch auf Häkchen und Striche.',opt=e.verb?'':'Mit Fürwort ist es auch richtig, meist lässt man es weg:';
+  if(eq(norm,base))return[true,''];
+  if(eq(bare,base))return[true,mark];
+  if(eq(norm,pron))return[true,opt];
+  if(eq(bare,pron))return[true,mark+' '+opt];
+  /* Fürwort stimmt, nur die Reihenfolge nicht */
+  const u=bare(t).split(' '),p=ps.find(p=>bare(p)===u[0]);
+  if(p&&base.some(a=>bare(a)===u.slice(1).join(' ')))return[false,`Mit Fürwort ändert sich die Reihenfolge: <span lang="cs">${withPron(base.find(a=>bare(a)===u.slice(1).join(' ')),p)[0]}</span>. Ohne:`];
+  return[false,'']};
 const judge=(ok,hint='')=>{
   const e=ses.e;ses.locked=true;$('#check')?.remove();
   if(ok&&!e.again)ses.ok++;
@@ -399,8 +430,7 @@ chip(v){if(!ses.locked){ses.built.push(+v);drawChips()}},unchip(v){if(!ses.locke
 key(v){const t=$('#typed');if(ses.locked)return;const a=t.selectionStart,z=t.selectionEnd;t.value=t.value.slice(0,a)+v+t.value.slice(z);t.focus();t.setSelectionRange(a+1,a+1)},
 check(){if(ses.locked)return;const e=ses.e;
   if(e.t==='order'){const t=norm(ses.built.map(i=>ses.chips[i]).join(' ')),same=t===norm(e.a),ok=same||(STELLUNG[e.a]||[]).some(x=>norm(x)===t);return judge(ok,same?'':ok?'So geht es auch. Am üblichsten ist:':'Üblich ist diese Stellung:')}
-  let t=$('#typed').value;if(!t.trim())return $('#typed').focus();if(e.verb)t=t.trim().replace(/^(já|ty|ona|on|my|vy|oni)\s+/i,'');const good=[e.a,...(e.alt||[])];
-  const exact=good.some(a=>norm(t)===norm(a)),near=good.some(a=>bare(t)===bare(a));$('#typed').readOnly=true;judge(near,near&&!exact?'Achte noch auf Häkchen und Striche.':'')},
+  const t=$('#typed').value;if(!t.trim())return $('#typed').focus();$('#typed').readOnly=true;const[ok,hint]=rate(t,e);judge(ok,hint)},
 on(){ses.i++;ask()},resume(){ses=openSes();if(ses)ask()},backup,pick:()=>$('#file').click(),
 setname(){const v=$('#name').value.trim();if(!v)return $('#name').focus();S.name=v;save();askFest();tab='line';views.line()},deck:deal,flip:()=>card(true),list:openList,more(){L.n+=100;listing()},gverb,gcase,gsent,gdrill,
 grade:v=>grade(+v),
