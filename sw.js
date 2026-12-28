@@ -1,6 +1,6 @@
 // Neueste Version aus dem Netz, ohne Netz die gespeicherte
-const C = 'cesky-cestou-2';
-const FILES = ['./', 'index.html', 'lektionen.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const C = 'cesky-cestou-3';
+const FILES = ['./', 'index.html', 'lektionen.js', 'sammlung.js', 'wiederholung.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('cesky-cestou-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

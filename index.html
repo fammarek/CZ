@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Česky cestou</title>
-<meta name="claude:search" content="Tschechisch-Lern-App fürs Handy für deutschsprachige Anfänger. Sieben Lektionen als Straßenbahnlinien mit Haltestellen: Kennenlernen, Stadt, Restaurant, Familie, Zeit, Vergangenheit, Reisen und Wetter, je mit Test. Mit Übungen, Karteikarten mit Wiederholung und zuschaltbarem Hörmodus. Vokabeltrainer, Sprachkurs, rote Prager Tram.">
+<meta name="claude:search" content="Tschechisch-Lern-App fürs Handy für deutschsprachige Anfänger. Sieben Lektionen als Straßenbahnlinien mit Haltestellen: Kennenlernen, Stadt, Restaurant, Familie, Zeit, Vergangenheit, Reisen und Wetter, je mit Test. Mit Übungen, zentraler Karteikartensammlung in acht Wiederholstufen, Grammatik zu Verben, sieben Fällen und Satzbau. Vokabeltrainer, Sprachkurs, rote Prager Tram.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b5121b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -43,19 +43,29 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .stops b{display:block;font-size:19px;line-height:1.2}.stops i{font-style:normal;color:var(--soft);font-size:15px}
 .pct{flex:none;font-weight:700;color:var(--redink)}
 nav{display:flex;border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav button{flex:1;background:none;border-radius:0;min-height:60px;font-weight:600;color:var(--soft);border-top:4px solid transparent}
+nav button{flex:1 1 auto;padding:10px 4px;background:none;border-radius:0;min-height:60px;font-weight:600;color:var(--soft);border-top:4px solid transparent}
 nav button[aria-current=page]{color:var(--redink);border-top-color:var(--red)}
 .note{background:var(--panel);border-radius:16px;padding:16px;margin:14px 0 20px}.note p:last-child{margin:0}
 .conj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin:0 0 12px}
 .conj div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
 .less{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}.less button{padding:0;font-weight:800;font-size:18px}.less .done{box-shadow:inset 0 -5px var(--sun)}.less [aria-pressed=true]{background:var(--red);color:#fff}
+#ver{position:fixed;top:2px;right:8px;z-index:2;font-size:12px;color:var(--soft);pointer-events:none}
+h3{font-size:20px;line-height:1.2;margin:26px 0 8px}.rowsl{list-style:none;margin:0 0 16px;padding:0}.rowsl button{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;gap:10px;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:10px 0}.rowsl b{display:block;font-size:18px;line-height:1.25}.rowsl i{font-style:normal;color:var(--soft);font-size:15px}
+table{border-collapse:collapse;width:100%;margin-bottom:14px}td,th{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}.kind{border:0;padding-top:12px;padding-bottom:0;font-size:14px}.scroll{overflow-x:auto}.scroll td,.scroll th{white-space:nowrap}
+mark{background:var(--sun);color:#2b2000;border-radius:4px;padding:0 3px}.gap{margin-top:26px}
+.meta{display:flex;justify-content:space-between;align-items:center}.dots{display:inline-flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots .on{background:var(--red)}
+.flag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--panel);border:1px solid var(--line)}.flag.sitzt{background:var(--okbg)}.flag.schwierig{background:var(--badbg)}.flag.lernt{background:var(--sun);color:#2b2000}
+.end{flex:none;display:grid;justify-items:end;gap:6px}.end .dots{gap:2px}.end .dots i{width:6px;height:6px}
+.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;text-align:center;margin-bottom:10px}.steps i{display:block;background:var(--red);border-radius:4px 4px 0 0}.steps b,.steps small,.steps span{display:block;line-height:1.35}.steps small{font-size:13px;color:var(--soft)}
+.flags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 22px}.flags button{padding:10px 4px;font-size:15px}.flags b{display:block;font-size:22px;line-height:1.2}
+.today{margin-top:10px}.two small{display:block;font-weight:500}.field{display:block;width:100%;height:50px;margin-top:6px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px}summary{cursor:pointer;font-weight:650;padding:12px 0}
 .words{list-style:none;padding:0;margin:0 0 20px}
 .words li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
 .words div{flex:1}.words b{display:block;font-size:18px;line-height:1.3}
 .say{flex:none;width:48px;height:48px;padding:12px;border-radius:50%;background:var(--red);color:#fff}
 .say svg{display:block;width:24px;height:24px}
 .bar{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.bar div{flex:1;height:10px;border-radius:9px;background:var(--panel);overflow:hidden}.bar span{display:block;height:100%;background:var(--red)}
+.bar div{flex:1;height:10px;border-radius:9px;background:var(--panel);overflow:hidden}.bar div span{display:block;height:100%;background:var(--red)}
 .q{font-size:26px;line-height:1.25;font-weight:750;margin:4px 0 8px;overflow-wrap:break-word}
 .opts{display:grid;gap:10px;margin-top:22px}
 .opts button{text-align:left;font-size:18px;min-height:56px;border:2px solid var(--line);background:var(--bg)}
@@ -76,11 +86,14 @@ label{display:block;font-weight:650;margin-bottom:14px}select{display:block;widt
 </style>
 </head>
 <body>
+<div id="ver" aria-label="Version"></div>
 <main id="app"></main>
 <nav id="nav" aria-label="Bereiche">
-<button data-act="tab" data-v="line">Strecke</button><button data-act="tab" data-v="cards">Karten</button><button data-act="tab" data-v="listen">Hören</button>
+<button data-act="tab" data-v="line">Strecke</button><button data-act="tab" data-v="cards">Karten</button><button data-act="tab" data-v="gram">Grammatik</button><button data-act="tab" data-v="listen">Hören</button>
 </nav>
 <script src="lektionen.js"></script>
+<script src="sammlung.js"></script>
+<script src="wiederholung.js"></script>
 <script>
 {
 /* ---------- Inhalte aus lektionen.js ---------- */
@@ -89,13 +102,19 @@ const TESTS=LEKTIONEN.map(l=>({id:l.n===1?'test':'test'+l.n,cz:'Konečná',de:`E
 const byId=id=>STOPS.find(s=>s.id===id)||TESTS.find(t=>t.id===id);
 const wordsOf=stops=>stops.flatMap(s=>s.words.map(w=>({cz:w[0],de:w[1]})));
 const ALL=wordsOf(STOPS);
+const lekN=n=>LEKTIONEN.find(l=>l.n===n);
 const lek=()=>LEKTIONEN.find(l=>l.n===S.lesson)||LEKTIONEN[0];
 
+const VERSION='2.0';
 /* ---------- Speicher ---------- */
 const KEY='cesky-cestou-v1';
-let S={best:{},box:{},sound:false,lesson:1,pause:4,src:'all'};
+let S={best:{},box:{},sound:false,lesson:1,pause:4,src:'all',reach:0,tick:0,last:'',kind:'A',max:20,day:{d:0,n:0,c:0,ok:0}};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const lessonOf=id=>LEKTIONEN.find(l=>l.stops.some(s=>s.id===id))?.n||(id==='test'?1:+(/^test(\d)$/.exec(id)||[])[1]||0);
+if(!S.reach)S.reach=Math.max(1,...Object.keys(S.best).map(lessonOf));
+/* Karten aus Version 1 übernehmen */
+for(const k in S.box){const b=S.box[k];if(b.s==null)S.box[k]={s:b.n?Math.min(8,b.n+3):1,d:b.d,t:0,h:b.n?'1':'0'}}
 const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 
 /* ---------- Helfer ---------- */
@@ -142,16 +161,21 @@ const TRAM=`<svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYM
 let tab='line',ses=null,hear=null;
 const nav=on=>{document.body.classList.toggle('quiet',!S.sound);$('#nav').hidden=!on;$('#nav').style.display=on?'':'none';document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
 const show=(h,n=true)=>{app.innerHTML=h;app.scrollTop=0;nav(n)};
-const newCards=()=>wordsOf(lek().stops).filter(w=>!S.box[w.cz]).slice(0,8);
 const views={
 line(){show(`${TRAM}<div class="in"><div class="head"><div><h1>Česky cestou</h1><span class="soft">Lektion ${lek().n}: ${lek().de}</span></div><button data-act="mute" aria-pressed="${S.sound}">${S.sound?'Ton an':'Ton aus'}</button></div>
 <div class="less" role="group" aria-label="Lektion wählen">${LEKTIONEN.map((l,i)=>`<button data-act="lesson" data-v="${l.n}" class="${S.best[TESTS[i].id]>=80?'done':''}" aria-label="Lektion ${l.n}: ${l.de}" aria-pressed="${l===lek()}">${l.n}</button>`).join('')}</div><div id="voice">${voiceWarn()}</div><ol class="stops">${[...lek().stops,TESTS[LEKTIONEN.indexOf(lek())]].map(s=>{const b=S.best[s.id];return`<li class="${b>=80?'done':''}"><button data-act="stop" data-v="${s.id}"><span><b lang="cs">${s.cz}</b><i>${s.de}</i></span><span class="pct">${b==null?'':b+' %'}</span></button></li>`}).join('')}</ol></div>`)},
 cards(){
-  const t=today(),due=ALL.filter(w=>S.box[w.cz]&&S.box[w.cz].d<=t),fresh=newCards();
-  const learned=ALL.filter(w=>S.box[w.cz]?.n>=3).length;
-  show(`<div class="in"><h2>Karteikarten</h2><p class="soft">Was du nicht wusstest, kommt morgen wieder. Was sitzt, kommt erst nach Tagen oder Wochen.</p>
-  <p class="big">${due.length+fresh.length}</p><p>Karten für jetzt: ${due.length} zum Wiederholen, ${fresh.length} neue aus Lektion ${lek().n}.<br>${learned} von ${ALL.length} sitzen schon gut.</p>
-  ${due.length+fresh.length?'<button class="go" data-act="deck">Karten starten</button>':'<p><b>Hier ist gerade alles geschafft.</b> Neue Karten bekommst du, wenn du unter Strecke eine andere Lektion wählst.</p>'}</div>`)},
+  const t=today(),st=stat(),p=pool(),seen=p.filter(c=>S.box[c.id]),due=seen.filter(c=>SRS.due(S.box[c.id],S.tick,t)).length;
+  const steps=[1,2,3,4,5,6,7,8].map(i=>seen.filter(c=>S.box[c.id].s===i).length),top=Math.max(1,...steps),n=f=>p.filter(c=>SRS.flag(S.box[c.id])===f).length;
+  show(`<div class="in"><h2>Karteikarten</h2><p class="soft">Deine Sammlung hat ${p.length} Karten bis Lektion ${S.reach}: ${lekN(S.reach).de}. Übst du eine höhere Lektion, wächst sie mit.</p>
+  <button class="go" data-act="deck">${due?`Lernen, ${due} fällig`:'Lernen'}</button>
+  <p class="soft today">Heute: ${st.c} Karten, davon ${st.ok} gewusst und ${st.n} neu</p>
+  <h3>Die acht Stufen</h3><div class="steps">${steps.map((x,i)=>`<div><span>${x}</span><i style="height:${x?Math.max(6,x/top*90):2}px"></i><b>${i+1}</b><small>${['3 K.','8 K.','20 K.','1 T.','3 T.','7 T.','21 T.','60 T.'][i]}</small></div>`).join('')}</div>
+  <p class="soft">Darunter steht, wann eine Karte wiederkommt: nach so vielen Karten (K.) oder Tagen (T.).</p>
+  <div class="flags">${Object.keys(FLAG).map(f=>`<button data-act="list" data-v="${f}"><b>${n(f)}</b><span class="flag ${f}">${FLAG[f]}</span></button>`).join('')}<button data-act="list" data-v="alle"><b>${p.length}</b><span>Alle ansehen</span></button></div>
+  <label>Was möchtest du üben?<select id="kind">${opt(KIND,S.kind)}</select></label>
+  <div class="two"><label>Sammlung bis<select id="reach">${opt(Object.fromEntries(LEKTIONEN.map(l=>[l.n,'Lektion '+l.n])),S.reach)}</select></label><label>Neue pro Tag<select id="max">${opt({10:'10',20:'20',40:'40'},S.max)}</select></label></div>
+  <details><summary>So arbeitet die Wiederholung</summary><p>Gewusst: eine Stufe hoch, die Karte kommt seltener. Sie verschwindet nie ganz. Kennst du ein Wort schon beim ersten Mal, startet es auf Stufe 3.</p><p>Nicht gewusst: drei Stufen zurück und nach wenigen Karten noch einmal.</p><p>Zwei Fehler bei den letzten sechs Antworten: Die Karte gilt als schwierig und kommt doppelt so oft, bis sie wieder sitzt.</p><p>Neue Karten kommen nur dazu, solange weniger als zehn frische in Arbeit sind.</p></details></div>`)},
 listen(){
   show(`<div class="in"><h2>Hörmodus</h2><p class="soft">Du hörst Deutsch, dann kommt eine Pause zum Nachdenken, dann zweimal Tschechisch. Lass den Bildschirm an, sonst stoppt das Vorlesen.</p><div id="voice">${voiceWarn()}</div>
   <div class="card" id="now" aria-live="off"><span>Bereit</span><small>Tippe auf Start</small></div>
@@ -177,9 +201,11 @@ const gen=(s,n)=>mix(s.words.filter(x=>!/telefonní/.test(x[0]))).slice(0,n).map
   if(k===1&&w[0].length<18)return{t:'type',q:w[1],a:w[0]};
   return{t:'pick',q:w[1],a:w[0],o:others(s,w,0)}});
 const start=s=>{
+  const n=s.L?.n||lessonOf(s.id);if(n>S.reach){S.reach=n;save()}
   const q=s.test?mix(s.L.stops.flatMap(x=>[...mix(x.ex).slice(0,2),...gen(x,1)])).slice(0,15):mix([...mix(s.ex).slice(0,6),...gen(s,5)]);
-  ses={s,q,i:0,ok:0,n:q.length,first:true};ask()};
-const full=e=>e.say||(e.t==='gap'?e.q.replace('___',e.a):e.a);
+  run(s,q)};
+const run=(s,q)=>{ses={s,q,i:0,ok:0,n:q.length};ask()};
+const full=e=>e.full||e.say||(e.t==='gap'?e.q.replace('___',e.a):e.a);
 const ask=()=>{
   if(ses.i>=ses.q.length)return finish();
   const e=ses.e=ses.q[ses.i];ses.locked=false;ses.built=[];
@@ -189,7 +215,7 @@ const ask=()=>{
   if(e.t==='type')b=`<input id="typed" lang="cs" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Auf Tschechisch" placeholder="Auf Tschechisch"><div class="keys">${[...'áčďéěíňóřšťúůýž'].map(c=>`<button data-act="key" data-v="${c}">${c}</button>`).join('')}</div><button class="go" data-act="check" id="check">Prüfen</button>`;
   const lead={pick:e.hear?'Hör genau hin':'Was passt?',gap:'Füll die Lücke',order:'Bau den Satz',type:'Schreib auf Tschechisch'}[e.t];
   show(`<div class="in"><div class="bar"><button data-act="quit">Beenden</button><div role="progressbar" aria-valuemin="0" aria-valuemax="${ses.q.length}" aria-valuenow="${ses.i}" aria-label="Fortschritt"><span style="width:${ses.i/ses.q.length*100}%"></span></div></div>
-  <span class="soft">${e.again?'Noch einmal: ':''}${lead}</span><div class="q">${esc(e.t==='order'?e.de:e.q).replace('___','<span aria-label="Lücke">____</span>')}</div>${e.t==='gap'?`<span class="soft">${e.de}</span>`:''}${e.hear?`<p>${sayBtn(e.hear)}</p>`:''}${b}<div id="fb" aria-live="polite"></div></div>`,false);
+  <span class="soft">${e.again?'Noch einmal: ':''}${lead}</span><div class="q">${esc(e.t==='order'?e.de:e.q).replace('___','<span aria-label="Lücke">____</span>')}</div>${e.t==='gap'||e.sub?`<span class="soft">${esc(e.sub||e.de)}</span>`:''}${e.hear?`<p>${sayBtn(e.hear)}</p>`:''}${b}<div id="fb" aria-live="polite"></div></div>`,false);
   if(e.t==='order')drawChips();if(e.hear)say(e.hear)};
 const drawChips=()=>{
   $('#ans').innerHTML=ses.built.map(i=>`<button data-act="unchip" data-v="${i}">${ses.chips[i]}</button>`).join('');
@@ -202,20 +228,81 @@ const judge=(ok,hint='')=>{
   if(S.sound)say(full(e));$('#on').focus({preventScroll:true});$('#fb').scrollIntoView({block:'end'})};
 const finish=()=>{
   const p=Math.round(ses.ok/ses.n*100),s=ses.s;S.best[s.id]=Math.max(p,S.best[s.id]||0);save();
+  if(s.gram)return show(`<div class="in"><h2>${p>=80?'Výborně!':'Dobrý začátek!'}</h2><p class="big">${p} %</p><p>${ses.ok} von ${ses.n} beim ersten Versuch richtig.</p><p><button class="go" data-act="gdrill" data-v="${s.gram}">Neue Runde</button></p><button data-act="tab" data-v="gram">Zur Grammatik</button></div>`,false);
   const L=LEKTIONEN.find(l=>l===s.L||l.stops.includes(s)),up=s.test&&LEKTIONEN[LEKTIONEN.indexOf(L)+1];
   const nx=s.test?null:L.stops[L.stops.indexOf(s)+1]||TESTS[LEKTIONEN.indexOf(L)];
   show(`<div class="in"><h2>${p>=80?'Výborně! Halt geschafft.':'Dobrý začátek!'}</h2><p class="big">${p} %</p><p>${ses.ok} von ${ses.n} beim ersten Versuch richtig.${p<80?' Ab 80 % gilt der Halt als geschafft.':''}</p>
   <p>${nx?`<button class="go" data-act="stop" data-v="${nx.id}">Nächster Halt: ${nx.cz}</button>`:up?`<button class="go" data-act="lesson" data-v="${up.n}">Weiter mit Lektion ${up.n}: ${up.de}</button>`:''}</p><div class="two"><button data-act="start" data-v="${s.id}">Noch einmal</button><button data-act="tab" data-v="line">Zur Strecke</button></div></div>`,false)};
 
-/* ---------- Karten ---------- */
-const DAYS=[1,1,3,7,14,30];let deck=null;
-const deal=()=>{const t=today();deck={q:[...mix(ALL.filter(w=>S.box[w.cz]&&S.box[w.cz].d<=t)),...newCards()],i:0};card(false)};
+/* ---------- Karten: zentrale Sammlung ---------- */
+const KIND={A:'Alles',W:'Wörter',S:'Ganze Sätze',V:'Verben',F:'Fälle'},FLAG={neu:'Neu',lernt:'Lernt',festigt:'Festigt',sitzt:'Sitzt',schwierig:'Schwierig'};
+const pool=()=>KARTEN.filter(c=>c.L<=S.reach&&(S.kind==='A'||c.kind===S.kind));
+const stat=()=>{if(S.day.d!==today())S.day={d:today(),n:0,c:0,ok:0};return S.day};
+let cur=null,L={f:'alle',k:'A',q:'',n:60};
+const deal=()=>{
+  const st=stat(),c=SRS.next(pool(),{box:S.box,tick:S.tick,last:S.last,reach:S.reach,fresh:st.n},today(),S.max);
+  cur={c};if(c.kind==='V'){const r=beuge(c.v,c.z);cur.r=r[Math.random()*r.length|0]}
+  card(false)};
+const flagTag=b=>{const f=SRS.flag(b);return`<span class="flag ${f}">${FLAG[f]}</span>`};
+const dots=b=>`<span class="dots" role="img" aria-label="${b?`Stufe ${b.s} von 8`:'Noch neu'}">${[1,2,3,4,5,6,7,8].map(i=>`<i class="${b&&i<=b.s?'on':''}"></i>`).join('')}</span>`;
 const card=open=>{
-  const w=deck.q[deck.i];if(!w)return views.cards();
-  show(`<div class="in"><div class="bar"><button data-act="tab" data-v="cards">Beenden</button><div><span style="width:${deck.i/deck.q.length*100}%"></span></div></div>
-  ${open?`<div class="card"><small>${w.de}</small><span class="cz" lang="cs">${w.cz}</span>${sayBtn(w.cz)}</div><div class="two"><button data-act="grade" data-v="0">Nochmal</button><button class="go" data-act="grade" data-v="1">Gewusst</button></div>`
-  :`<button class="card" data-act="flip"><span>${w.de}</span><small>Sag es auf Tschechisch, dann tippe</small></button>`}</div>`,false);
-  if(open&&S.sound)say(w.cz)};
+  const{c,r}=cur,b=S.box[c.id],st=stat();let lead,front,sub='',back=c.cz,read=c.cz;
+  if(c.kind==='V'){lead=`Verb, ${ZEIT[c.z]}`;front=`${r.de} (${r.cz})`;sub=`${c.v.inf} = ${c.v.de}`;back=read=r.a}
+  else if(c.kind==='F'){lead=`${FALL[c.f.c].n}: ${FALL[c.f.c].f}`;front=c.f.q.replace('___','____');sub=`${c.de} (${c.f.base})`}
+  else{lead=c.kind==='S'?'Ganzer Satz':'Wort';front=c.de}
+  const p=ok=>{const n=SRS.plan(b,ok,S.tick+1,today());return SRS.when(n,b,S.tick+1,today())};
+  show(`<div class="in"><div class="bar"><button data-act="tab" data-v="cards">Beenden</button><span class="soft">Heute ${st.c} Karten</span></div>
+  <div class="meta">${flagTag(b)}${dots(b)}</div>
+  ${open?`<div class="card"><small>${lead}</small><small>${esc(front)}${sub?`<br>${esc(sub)}`:''}</small><span class="cz" lang="cs">${esc(back)}</span>${sayBtn(read)}</div>
+  <div class="two"><button data-act="grade" data-v="0"><b>Nicht gewusst</b><small>${p(0)}</small></button><button class="go" data-act="grade" data-v="1"><b>Gewusst</b><small>${p(1)}</small></button></div>`
+  :`<button class="card" data-act="flip"><small>${lead}</small><span>${esc(front)}</span>${sub?`<small>${esc(sub)}</small>`:''}<small>Sag es auf Tschechisch, dann tippe</small></button>`}</div>`,false);
+  if(open&&S.sound)say(read)};
+const grade=ok=>{
+  const st=stat(),id=cur.c.id,old=S.box[id];S.tick++;S.box[id]=SRS.plan(old,ok,S.tick,today());
+  if(!old)st.n++;st.c++;st.ok+=ok;S.last=id;save();deal()};
+const listing=()=>{
+  const q=bare(L.q),all=KARTEN.filter(c=>c.L<=S.reach&&(L.k==='A'||c.kind===L.k)&&(L.f==='alle'||SRS.flag(S.box[c.id])===L.f)&&(!q||bare(c.cz+' '+c.de).includes(q)));
+  $('#rows').innerHTML=`<p class="soft">${all.length} Karten</p><ul class="words">${all.slice(0,L.n).map(c=>`<li><div><b lang="cs">${esc(c.cz)}</b><span class="soft">${esc(c.de)}</span></div><span class="end">${flagTag(S.box[c.id])}${dots(S.box[c.id])}</span></li>`).join('')}</ul>${all.length>L.n?'<button class="go" data-act="more">Mehr zeigen</button>':''}`};
+const opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}"${k===String(v)?' selected':''}>${t}</option>`).join('');
+const openList=f=>{L={f,k:S.kind,q:'',n:60};
+  show(`<div class="in"><p><button data-act="tab" data-v="cards">Zurück</button></p><h2>Deine Sammlung</h2>
+  <label>Suchen<input id="find" class="field" type="search" autocomplete="off" placeholder="Tschechisch oder Deutsch"></label>
+  <div class="two"><label>Art<select id="lkind">${opt(KIND,L.k)}</select></label><label>Markierung<select id="lflag">${opt({alle:'Alle',...FLAG},f)}</select></label></div><div id="rows"></div></div>`);listing()};
+
+/* ---------- Grammatik ---------- */
+let G1={v:'dělat',g:'alle',z:'p'};
+const best=id=>S.best[id]==null?'':S.best[id]+' %';
+const link=(act,v,t,d,id)=>`<li><button data-act="${act}" data-v="${v}"><span><b>${t}</b><i>${d}</i></span><span class="pct">${best(id)}</span></button></li>`;
+views.gram=()=>show(`<div class="in"><h2>Grammatik</h2><p class="soft">Hier ist alles gesammelt, unabhängig von der Lektion.</p>
+<ul class="rowsl">${link('gverb','','Verben beugen',`${VERBEN.length} Verben in Gegenwart, Vergangenheit und Zukunft`,'g:verb')}${link('gsent','','Sätze bauen',`${SATZBAU.length} Regeln und ganze Sätze zum Üben`,'g:satz')}</ul>
+<h3>Die sieben Fälle</h3><ul class="rowsl">${FALL.slice(1).map((f,i)=>link('gcase',i+1,`${i+1}. ${f.n}`,`${f.f} ${f.d}`,'g:fall'+(i+1))).join('')}</ul>
+<p><button class="go" data-act="gdrill" data-v="fall0">Alle Fälle gemischt üben</button></p><h3>Persönliche Fürwörter</h3>
+<div class="scroll"><table><tr><th>Fall</th>${PRON[0].map(p=>`<th>${p}</th>`).join('')}</tr>${PRON.map((r,i)=>r.length&&i?`<tr><td>${i+1}.</td>${r.map(x=>`<td lang="cs">${x}</td>`).join('')}</tr>`:'').join('')}</table></div></div>`);
+const back='<p><button data-act="tab" data-v="gram">Zur Grammatik</button></p>';
+const vtab=()=>{const v=VERBEN.find(x=>x.inf===G1.v);
+  $('#vtab').innerHTML=`<p class="soft">${VGRUPPE[v.g]}, Bedeutung: ${v.de}</p>${Object.keys(ZEIT).map(z=>`<h3>${ZEIT[z]}</h3><table>${beuge(v,z).map(r=>`<tr><td class="soft">${r.cz}</td><td lang="cs"><b>${r.a}</b>${r.alt.length?` <span class="soft">auch ${r.alt[0]}</span>`:''}</td></tr>`).join('')}</table>`).join('')}`};
+const gverb=()=>{show(`<div class="in">${back}<h2>Verben beugen</h2>
+<div class="note"><p>Die Endung zeigt die Person. Es gibt vier regelmäßige Gruppen: <b>dělám</b>, <b>mluvím</b>, <b>pracuju</b>, <b>piju</b>. Lerne immer Infinitiv und ich-Form zusammen.</p><p><b>Vergangenheit:</b> l-Form plus jsem, jsi, jsme, jste. Eine Frau hängt -a an: dělala jsem.</p><p><b>Zukunft:</b> budu, budeš, bude … plus Infinitiv. Ausnahmen: půjdu (ich werde gehen), pojedu (ich werde fahren).</p></div>
+<div class="two"><label>Gruppe<select id="vgroup">${opt({alle:'Alle Gruppen',a:'-ám, -áš',i:'-ím, -íš',u:'-uju, -uješ',e:'-u, -eš',x:'Unregelmäßig'},G1.g)}</select></label><label>Zeit<select id="vtime">${opt({...ZEIT,x:'Gemischt'},G1.z)}</select></label></div>
+<button class="go" data-act="gdrill" data-v="verb">Üben</button><label class="gap">Verb nachschlagen<select id="vsel">${opt(Object.fromEntries(VERBEN.map(v=>[v.inf,`${v.inf} (${v.de})`])),G1.v)}</select></label><div id="vtab"></div></div>`);vtab()};
+const gcase=n=>{n=+n;const f=FALL[n];show(`<div class="in">${back}<h2>${n}. Fall: ${f.n}</h2><p class="soft">${f.f} ${f.d}</p>
+<div class="note"><p>${f.u}</p>${f.p?`<p><b>Präpositionen:</b> ${f.p}</p>`:''}</div><button class="go" data-act="gdrill" data-v="fall${n}">Üben</button>
+<h3>Beispiele</h3><ul class="words">${FALLSATZ.filter(x=>x.c===n).slice(0,6).map(x=>`<li><div><b lang="cs">${x.q.replace('___',`<mark>${x.a}</mark>`)}</b><span class="soft">${x.de}</span></div>${sayBtn(x.q.replace('___',x.a))}</li>`).join('')}</ul>
+<h3>Endungen</h3><table><tr><th>Einzahl</th><th>Mehrzahl</th></tr>${MUSTER.map(m=>`<tr><td colspan="2" class="soft kind">${m.art}</td></tr><tr><td lang="cs"><b>${m.sg[n-1]}</b></td><td lang="cs"><b>${m.pl[n-1]}</b></td></tr>`).join('')}</table></div>`)};
+const gsent=()=>show(`<div class="in">${back}<h2>Sätze bauen</h2><button class="go" data-act="gdrill" data-v="satz">Üben</button><p class="soft">Du bekommst Sätze bis Lektion ${S.reach}. So weit reicht deine Sammlung.</p>
+${SATZBAU.map(([t,d,ex])=>`<h3>${t}</h3><p>${d}</p><ul class="words">${ex.map(([c,g])=>`<li><div><b lang="cs">${c}</b><span class="soft">${g}</span></div>${sayBtn(c)}</li>`).join('')}</ul>`).join('')}</div>`);
+const verbQ=()=>{
+  const list=VERBEN.filter(v=>G1.g==='alle'||v.g===G1.g);
+  return Array.from({length:12},(_,i)=>{
+    const v=list[Math.random()*list.length|0],z=G1.z==='x'?'pmf'[i%3]:G1.z,f=beuge(v,z),r=f[Math.random()*f.length|0];
+    const o=mix([...new Set(f.map(x=>x.a))].filter(a=>a!==r.a&&!r.alt.includes(a))).slice(0,2),sub=`${v.inf} = ${v.de}, ${ZEIT[z]}`,q=`${r.cz} (${r.de}) …`;
+    return i%2?{t:'type',q,sub,a:r.a,alt:r.alt,verb:true}:{t:'pick',q,sub,a:r.a,o,full:r.a}})};
+const caseQ=n=>mix(FALLSATZ.filter(x=>!n||x.c===n)).slice(0,12).map((x,i)=>{
+  const sub=`${x.de} (${x.base})`,full=x.q.replace('___',x.a),o=[...new Set([x.base,...x.o])].filter(a=>norm(a)!==norm(x.a)).slice(0,2);
+  return i%3===2?{t:'type',q:x.q,sub,a:x.a,full}:{t:'pick',q:x.q,sub,a:x.a,o,full}});
+const satzQ=()=>mix(KARTEN.filter(c=>{const w=c.cz.replace(/[.?!]$/,'').split(' ');return c.kind==='S'&&c.L<=S.reach&&w.length>2&&w.length<8&&!/[,.!?]/.test(w.join(''))&&new Set(w).size===w.length})).slice(0,10).map(c=>({t:'order',de:c.de,a:c.cz}));
+const gdrill=v=>{const n=+v.slice(4);
+  run({id:'g:'+v,gram:v},v==='verb'?verbQ():v==='satz'?satzQ():caseQ(n))};
 
 /* ---------- Hörmodus ---------- */
 let lock=null;
@@ -237,23 +324,32 @@ const step=d=>{const on=hear.on;halt();hear.i=(hear.i+d+hear.list.length)%hear.l
 /* ---------- Bedienung ---------- */
 const acts={
 tab(v){halt();ses=null;tab=v;views[v]()},stop:v=>openStop(v),start:v=>start(byId(v)),lesson(v){S.lesson=+v;S.src='all';save();ses=null;views.line()},say,
-mute(){S.sound=!S.sound;synth?.cancel();save();views.line()},quit(){synth?.cancel();ses=null;views.line()},
+mute(){S.sound=!S.sound;synth?.cancel();save();views.line()},quit(){synth?.cancel();ses=null;views[tab]()},
 opt(v,b){if(ses.locked)return;const ok=ses.opts[v]===ses.e.a;document.querySelectorAll('.opts button').forEach((x,i)=>{if(ses.opts[i]===ses.e.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');judge(ok)},
 chip(v){if(!ses.locked){ses.built.push(+v);drawChips()}},unchip(v){if(!ses.locked){ses.built=ses.built.filter(i=>i!==+v);drawChips()}},
 key(v){const t=$('#typed');if(ses.locked)return;const a=t.selectionStart,z=t.selectionEnd;t.value=t.value.slice(0,a)+v+t.value.slice(z);t.focus();t.setSelectionRange(a+1,a+1)},
 check(){if(ses.locked)return;const e=ses.e;
-  if(e.t==='order')return judge(norm(ses.built.map(i=>ses.chips[i]).join(' '))===norm(e.a));
-  const t=$('#typed').value;if(!t.trim())return $('#typed').focus();
-  const exact=norm(t)===norm(e.a),near=bare(t)===bare(e.a);$('#typed').readOnly=true;judge(near,near&&!exact?'Achte noch auf Häkchen und Striche.':'')},
-on(){ses.i++;ask()},deck:deal,flip:()=>card(true),
-grade(v){const w=deck.q[deck.i],n=+v?Math.min((S.box[w.cz]?.n||0)+1,5):0;S.box[w.cz]={n,d:today()+DAYS[n]};save();deck.i++;card(false)},
+  if(e.t==='order'){const ok=norm(ses.built.map(i=>ses.chips[i]).join(' '))===norm(e.a);return judge(ok,ok?'':'Üblich ist diese Stellung:')}
+  let t=$('#typed').value;if(!t.trim())return $('#typed').focus();if(e.verb)t=t.trim().replace(/^(já|ty|ona|on|my|vy|oni)\s+/i,'');const good=[e.a,...(e.alt||[])];
+  const exact=good.some(a=>norm(t)===norm(a)),near=good.some(a=>bare(t)===bare(a));$('#typed').readOnly=true;judge(near,near&&!exact?'Achte noch auf Häkchen und Striche.':'')},
+on(){ses.i++;ask()},deck:deal,flip:()=>card(true),list:openList,more(){L.n+=100;listing()},gverb,gcase,gsent,gdrill,
+grade:v=>grade(+v),
 play(){hear.on?halt():play()},prev:()=>step(-1),next:()=>step(1)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act](b.dataset.v,b)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='typed'){e.preventDefault();acts.check()}});
+document.addEventListener('input',e=>{if(e.target.id==='find'){L.q=e.target.value;L.n=60;listing()}});
 document.addEventListener('change',e=>{
+  const id=e.target.id,v=e.target.value;
+  if(id==='kind'){S.kind=v;save();views.cards()}
+  if(id==='reach'||id==='max'){S[id]=+v;save();views.cards()}
+  if(id==='lkind'){L.k=v;L.n=60;listing()}
+  if(id==='lflag'){L.f=v;L.n=60;listing()}
+  if(id==='vgroup')G1.g=v;if(id==='vtime')G1.z=v;
+  if(id==='vsel'){G1.v=v;vtab()}
   if(e.target.id==='pause'){S.pause=+e.target.value;save()}
   if(e.target.id==='src'){S.src=e.target.value;save();halt();hear.i=0;hear.list=srcList();face(hear.list[0].de)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&hear?.on)halt()});
+$('#ver').textContent='v'+VERSION;
 views.line();
 if('serviceWorker' in navigator&&self===top)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
