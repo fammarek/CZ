@@ -100,7 +100,7 @@ const FALL=[null,
 {n:'Genitiv',f:'koho? čeho?',d:'Wessen? Von wem?',u:'Zeigt Besitz und Herkunft, steht beim Datum und nach Mengen: <b>sklenice vody</b>. Auch nach <b>kolik</b> und Zahlen ab fünf: <b>pět korun</b>. Männliche Dinge haben meist -u, einige -a: <b>do lesa, prvního května</b>. Bei Adjektiven auf -í heißt es <b>první, prvního</b>.',p:'z (aus), do (nach, in, bis), od (von), u (bei), bez (ohne), vedle (neben), blízko (nahe)'},
 {n:'Dativ',f:'komu? čemu?',d:'Wem?',u:'Wem gibst, hilfst oder sagst du etwas? Auch beim Alter und Befinden: <b>je mi třicet let, je mi zima</b>. Verben: pomáhat, telefonovat, rozumět. Vor -e und -ě wechselt oft der Konsonant: <b>matka, matce. Praha, Praze. sestra, sestře</b>.',p:'k, ke (zu), proti (gegen), naproti (gegenüber), díky (dank), kvůli (wegen)'},
 {n:'Akkusativ',f:'koho? co?',d:'Wen? Was?',u:'Das direkte Objekt: Was siehst, hast, trinkst oder kaufst du? Bei männlichen Personen und Tieren sieht er in der Einzahl aus wie der Genitiv, bei Dingen wie der Nominativ. Männer auf -a bekommen -u: <b>táta, tátu</b>. Ein e in der letzten Silbe fällt oft weg: <b>pes, psa</b>.',p:'na (auf, wohin?), pro (für), přes (über), za (in, zeitlich), v (an Wochentagen)'},
-{n:'Vokativ',f:'ahoj!',d:'Anrede',u:'Nur zum Ansprechen und Rufen: <b>Petře! Evo!</b> Ohne Vokativ klingt es für Tschechen falsch. Familiennamen von Frauen auf -ová bleiben gleich. <b>Mami</b> und <b>Tati</b> sind Koseformen, möglich sind auch <b>Mámo</b> und <b>Táto</b>.',p:''},
+{n:'Vokativ',f:'',d:'Anrede',u:'Nur zum Ansprechen und Rufen: <b>Petře! Evo!</b> Ohne Vokativ klingt es für Tschechen falsch. Familiennamen von Frauen auf -ová bleiben gleich. <b>Mami</b> und <b>Tati</b> sind Koseformen, möglich sind auch <b>Mámo</b> und <b>Táto</b>.',p:''},
 {n:'Lokativ',f:'o kom? o čem?',d:'Wo? Worüber?',u:'Steht nur mit Präposition. Er antwortet meist auf <b>kde?</b> (wo?) oder darauf, worüber man spricht. Vor -e und -ě wechselt oft der Konsonant: <b>banka, v bance. Praha, v Praze</b>.',p:'v, ve (in), na (auf, an), o (über), po (nach), při (bei)'},
 {n:'Instrumental',f:'kým? čím?',d:'Womit? Mit wem?',u:'Das Mittel steht ohne Präposition: <b>vlakem, kartou, tužkou</b>. In Begleitung mit <b>s</b>: <b>s bratrem</b>. Před, za, nad, pod und mezi stehen hier auf die Frage wo. Auf die Frage wohin folgt der Akkusativ: <b>pod stůl</b>.',p:'s, se (mit), před (vor), za (hinter), nad (über), pod (unter), mezi (zwischen)'}];
 /* Muster: Adjektivstamm, Adjektivtyp, Einzahl und Mehrzahl in der Reihenfolge der 7 Fälle */
@@ -198,6 +198,9 @@ const FALLSATZ=`1|2|V Praze jsou staré ___.|In Prag gibt es alte Häuser.|domy|
 7|7|Auto stojí za ___.|Das Auto steht hinter dem Haus.|domem|dům|domu|domě
 7|7|Banka je mezi školou a ___.|Die Bank ist zwischen der Schule und der Post.|poštou|pošta|poštu|poště
 7|7|Jedu na dovolenou s ___.|Ich fahre mit den Kindern in den Urlaub.|dětmi|děti|dětí|dětem`.split('\n').map(z=>{const[c,L,q,de,a,base,...o]=z.split('|');return{c:+c,L:+L,q,de,a,base,o}});
+
+/* Erklärung, wenn das Wort im gefragten Fall wie die Grundform aussieht */
+const GLEICH=x=>x.a!==x.base?'':x.c===4?(/o$/.test(x.a)?'Sächliche Wörter bleiben im Akkusativ gleich.':'Männliche Dinge bleiben im Akkusativ gleich.'):/ová$/.test(x.a)?'Familiennamen auf -ová bleiben bei der Anrede gleich.':'Wörter auf -í bleiben bei der Anrede gleich.';
 
 /* ---------- Satzbau ---------- */
 const SATZBAU=[

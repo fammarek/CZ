@@ -109,7 +109,7 @@ const ALL=wordsOf(STOPS);
 const lekN=n=>LEKTIONEN.find(l=>l.n===n);
 const lek=()=>LEKTIONEN.find(l=>l.n===S.lesson)||LEKTIONEN[0];
 
-const VERSION='2.5';
+const VERSION='2.6';
 /* ---------- Speicher ---------- */
 const KEY='cesky-cestou-v1';
 let S={best:{},box:{},sound:false,lesson:1,pause:4,src:'all',reach:0,tick:0,last:'',kind:'A',max:20,day:{d:0,n:0,c:0,ok:0},name:'',born:0,saved:0,ses:null,ts:0};
@@ -282,7 +282,7 @@ const judge=(ok,hint='')=>{
   if(ok&&!e.again)ses.ok++;
   if(!ok&&!ses.s.test&&!e.again)ses.q.push({...e,again:true});
   keep(ses.i+1);
-  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><p><b>${ok?'Richtig!':'Noch nicht.'}</b> ${hint}<br><span lang="cs">${esc(full(e))}</span>${e.say?`: ${esc(e.a)}`:''}</p><button class="go" id="on" data-act="on">Weiter</button></div>`;
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><p><b>${ok?'Richtig!':'Noch nicht.'}</b> ${hint}<br><span lang="cs">${esc(full(e))}</span>${e.say?`: ${esc(e.a)}`:''}${e.tip?`<br>${e.tip}`:''}</p><button class="go" id="on" data-act="on">Weiter</button></div>`;
   if(S.sound)say(full(e));$('#on').focus({preventScroll:true});$('#fb').scrollIntoView({block:'end'})};
 const finish=()=>{
   const p=Math.round(ses.ok/ses.n*100),s=ses.s;S.best[s.id]=Math.max(p,S.best[s.id]||0);S.ses=null;save();
@@ -301,7 +301,7 @@ const limit=()=>S.max+(stat().x||0),unseen=()=>pool().filter(c=>!S.box[c.id]).le
 const ready=()=>{
   const st=stat(),p=pool(),u=unseen(),k=Math.min(10,u),days=p.filter(c=>S.box[c.id]).map(c=>S.box[c.id].d-today()),d=days.length?Math.max(1,Math.min(...days)):0;
   show(`<div class="in"><h2>Für heute geschafft!</h2><p>Heute: ${st.c} Karten, davon ${st.n} neu. ${d?`Die nächsten Karten sind ${d===1?'morgen':`in ${d} Tagen`} dran.`:''}</p>
-  <p class="soft">${u?`In deiner Auswahl warten noch ${u} neue Karten. Pro Tag kommen ${S.max} dazu, das kannst du unter Karten ändern.`:'Du hast alle Karten deiner Auswahl schon geübt. Auf der nächsten Linka kommen neue dazu.'}</p>
+  <p class="soft">${u?`In deiner Auswahl warten noch ${u} neue Karten. Pro Tag kommen ${S.max} dazu, das kannst du unter Karten ändern.`:'Du hast alle Karten deiner Auswahl schon geübt.'+(S.reach<7?' Auf der nächsten Linka kommen neue dazu.':'')}</p>
   ${u?`<p><button class="go" data-act="plus">${k===1?'Noch eine neue Karte':`Noch ${k} neue Karten`}</button></p>`:''}${p.length>u?`<p><button data-act="free">Geübte Karten wiederholen</button></p>`:''}<button data-act="tab" data-v="cards">Fertig</button></div>`,false)};
 const deal=()=>{
   const st=stat(),c=SRS.next(pool(),{box:S.box,tick:S.tick,last:S.last,reach:S.reach,fresh:st.n},today(),limit(),free);
@@ -311,16 +311,17 @@ const deal=()=>{
 const flagTag=b=>{const f=SRS.flag(b);return`<span class="flag ${f}">${FLAG[f]}</span>`};
 const dots=b=>`<span class="dots" role="img" aria-label="${b?`Stufe ${b.s} von 8`:'Noch neu'}">${[1,2,3,4,5,6,7,8].map(i=>`<i class="${b&&i<=b.s?'on':''}"></i>`).join('')}</span>`;
 const card=open=>{
-  const{c,r}=cur,b=S.box[c.id],st=stat();let lead,front,sub='',back=c.cz,read=c.cz;
+  const{c,r}=cur,b=S.box[c.id],st=stat();let lead,front,sub='',tip='',back=c.cz,read=c.cz;
   if(c.kind==='V'){lead=`Verb, ${ZEIT[c.z]}`;front=`${r.de} (${r.cz})`;sub=`${c.v.inf} = ${c.v.de}`;back=read=r.a}
-  else if(c.kind==='F'){lead=`${FALL[c.f.c].n}: ${FALL[c.f.c].f}`;front=c.f.q.replace('___','____');sub=`${c.de} (${c.f.base})`}
+  else if(c.kind==='F'){lead=`${c.f.c}. Fall, ${FALL[c.f.c].n}: ${FALL[c.f.c].f||FALL[c.f.c].d}`;tip=GLEICH(c.f);front=c.f.q.replace('___','____');sub=`${c.de}\nGrundform: ${c.f.base}`}
   else{lead=c.kind==='S'?'Ganzer Satz':'Wort';front=c.de}
+  const subH=esc(sub).replace('\n','<br>');
   const p=ok=>{const n=SRS.plan(b,ok,S.tick+1,today());return SRS.when(n,b,S.tick+1,today())};
   show(`<div class="in"><div class="bar"><button data-act="tab" data-v="cards">Beenden</button><span class="soft">Heute ${st.c} Karten</span></div>
   <div class="meta">${flagTag(b)}${dots(b)}</div>
-  ${open?`<div class="card"><small>${lead}</small><small>${esc(front)}${sub?`<br>${esc(sub)}`:''}</small><span class="cz" lang="cs">${esc(back)}</span>${sayBtn(read)}</div>
+  ${open?`<div class="card"><small>${lead}</small><small>${esc(front)}${sub?`<br>${subH}`:''}</small><span class="cz" lang="cs">${esc(back)}</span>${tip?`<small>${tip}</small>`:''}${sayBtn(read)}</div>
   <div class="two"><button data-act="grade" data-v="0"><b>Nicht gewusst</b><small>${p(0)}</small></button><button class="go" data-act="grade" data-v="1"><b>Gewusst</b><small>${p(1)}</small></button></div>`
-  :`<button class="card" data-act="flip"><small>${lead}</small><span>${esc(front)}</span>${sub?`<small>${esc(sub)}</small>`:''}<small>Sag es auf Tschechisch, dann tippe</small></button>`}</div>`,false);
+  :`<button class="card" data-act="flip"><small>${lead}</small><span>${esc(front)}</span>${sub?`<small>${subH}</small>`:''}<small>${c.kind==='F'?'Setz das Wort im richtigen Fall ein, dann tippe':'Sag es auf Tschechisch, dann tippe'}</small></button>`}</div>`,false);
   if(open&&S.sound)say(read)};
 const grade=ok=>{
   const st=stat(),id=cur.c.id,old=S.box[id];S.tick++;S.box[id]=SRS.plan(old,ok,S.tick,today());
@@ -363,8 +364,8 @@ const verbQ=()=>{
     const o=mix([...new Set(f.map(x=>x.a))].filter(a=>a!==r.a&&!r.alt.includes(a))).slice(0,2),sub=`${v.inf} = ${v.de}, ${ZEIT[z]}`,q=`${r.cz} (${r.de}) …`;
     return i%2?{t:'type',q,sub,a:r.a,alt:r.alt,verb:true}:{t:'pick',q,sub,a:r.a,o,full:r.a}})};
 const caseQ=n=>mix(FALLSATZ.filter(x=>!n||x.c===n)).slice(0,12).map((x,i)=>{
-  const sub=`${x.de} (${x.base})`,full=x.q.replace('___',x.a),o=[...new Set([x.base,...x.o])].filter(a=>norm(a)!==norm(x.a)).slice(0,2);
-  return i%3===2?{t:'type',q:x.q,sub,a:x.a,alt:FALLALT[x.a],full}:{t:'pick',q:x.q,sub,a:x.a,o,full}});
+  const sub=`${x.de} Grundform: ${x.base}`,tip=GLEICH(x),full=x.q.replace('___',x.a),o=[...new Set([x.base,...x.o])].filter(a=>norm(a)!==norm(x.a)).slice(0,2);
+  return i%3===2?{t:'type',q:x.q,sub,a:x.a,alt:FALLALT[x.a],full,tip}:{t:'pick',q:x.q,sub,a:x.a,o,full,tip}});
 const satzQ=()=>mix(KARTEN.filter(c=>{const w=c.cz.replace(/[.?!]$/,'').split(' ');return c.kind==='S'&&c.L<=S.reach&&w.length>2&&w.length<8&&!/[,.!?]/.test(w.join(''))&&new Set(w).size===w.length})).slice(0,10).map(c=>({t:'order',de:c.de,a:c.cz}));
 const gdrill=v=>{const n=+v.slice(4);
   run({id:'g:'+v,gram:v},v==='verb'?verbQ():v==='satz'?satzQ():caseQ(n))};
